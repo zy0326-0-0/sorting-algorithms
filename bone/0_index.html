@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-hant-TW">
+
+<head>
+
+    <!-- meta 有charset, http-equiv, name, content四種屬性，以及全域屬性 -->
+
+    <meta charset="UTF-8">
+    <!-- charset 是設定網站的字元編碼 -->
+    <meta name="description" content="這裡提供五種排序演算法，同時展現程式及動畫，歡迎點擊進來看看">
+    <!-- description 是設定瀏覽器搜尋結果標題下方的簡介 -->
+    <meta name="keywords" content="演算法, 排序演算法, 簡單易懂, 演算法動畫, 排序演算法動畫, 氣泡排序法, 選擇排序法, 插入排序法, 快速排序法, 合併排序法, bubble, selection, insertion, quick, merge">
+    <!-- keywords 是設定瀏覽器搜尋的關鍵字 -->
+    <meta name="author" content="第一組">
+    <!-- author 是設定作者 -->
+    <meta name="application-name" content="排序演算法程式 + 動畫展示">
+    <!-- application-name 是設定使用者將網頁「加入主畫面」時，系統會參考此名稱 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport 是告訴瀏覽器如何控制網頁的尺寸與縮放 -->
+    <!-- device-width 是網頁的寬度隨著當前裝置尺寸而縮放 -->
+    <!-- initial-scale=1.0 是設定瀏覽器第一次載入網頁時的初始縮放比例為 1.0 -->
+
+    <title>排序演算法程式 + 動畫展示</title>
+    <!-- tittle 是設定瀏覽器搜尋結果的標題及分頁名稱 -->
+
+    <!-- 從雲端引入 粉圓體 (jf open 粉圓) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jf-openhuninn@1.1.0/font.min.css">
+    
+    <!-- 首頁 css 樣式表 -->
+    <link rel="stylesheet" href="../style/0_index.css">
+
+</head>
+
+
+<body>
+
+    <main>
+
+        <!-- 標題與句尾閃爍底線游標 -->
+        <h1 class="prompt-text">
+            今天想看什麼排序演算法呢<span class="typing-cursor">_</span>
+        </h1>
+
+        <!-- 5個橫排按鈕 -->
+        <nav class="button-group">
+
+            <a href="1_bubble.html" class="algo-button">
+                <span class="zh-title">氣泡排序法</span>
+                <span class="en-title">Bubble</span>    
+            </a>
+
+            <a href="2_selection.html" class="algo-button">
+                <span class="zh-title">選擇排序法</span>
+                <span class="en-title">Selection</span>
+            </a>
+
+            <a href="3_insertion.html" class="algo-button">
+                <span class="zh-title">插入排序法</span>
+                <span class="en-title">Insertion</span>
+            </a>
+
+            <a href="4_quick.html" class="algo-button">
+                <span class="zh-title">快速排序法</span>
+                <span class="en-title">Quick</span>
+            </a>
+
+            <a href="5_merge.html" class="algo-button">
+                <span class="zh-title">合併排序法</span>
+                <span class="en-title">Merge</span>
+            </a>
+
+            <a href="6_compare.html" class="algo-button">
+                <span class="zh-title">複雜度比較</span>
+                <span class="en-title">compare</span>
+            </a>
+
+            <a href="7_information.html" class="algo-button">
+                <span class="zh-title">其他資訊</span>
+                <span class="en-title">Info.</span>
+            </a>
+
+        </nav>
+
+    </main>
+
+    <!-- JS -->
+    <script src="../anime/0_index.js"></script>
+
+</body>
+
+</html>

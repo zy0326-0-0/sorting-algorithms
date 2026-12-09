@@ -1,0 +1,983 @@
+/* =========================================================
+   色彩變數（CSS 變數：在這裡改一次，全站同步更新）
+   ========================================================= */
+:root { /* :root 代表整份文件的根（等同 <html>），在這裡定義的變數全站都能用 var(--名稱) 取用 */
+
+    --ink: #181425; /* 暗夜黑紫：邊框、硬邊陰影、深色文字、深色底色 */
+    --pink: #F472B6; /* 桃粉：主要強調色（陰影、開始按鈕、高亮指示條） */
+    --lavender: #C084FC; /* 薰衣草紫：長條「等待排序」預設色、漸層 */
+    --violet: #9333EA; /* 紫羅蘭：選中狀態（當前頁面、已選語言按鈕）、小標題 */
+    --mint: #34D399; /* 薄荷綠：長條「排序完成」 */
+    --sky: #38BDF8; /* 冰藍：長條「比較中」 */
+    --red: #F43F5E; /* 猩紅：長條「交換／移動／寫入」（比較頁統一用紅色表示「這一步改變了陣列」）、愛心、警告框陰影 */
+    --amber: #FBBF24; /* 琥珀黃：長條「特殊標記」（比較頁統一用黃色表示各排序法自己的特殊狀態：選擇排序的最小值、插入排序的待插入值、快速排序的基準值、合併排序的已合併） */
+    --faded: rgba(192, 132, 252, 0.28); /* 半透明薰衣草紫：長條「非目前區間」（快速排序、合併排序遞迴時，用來標出目前處理的區間以外的部分） */
+
+    --gold: #FDE047; /* 亮金黃：比較頁新增，第 1 名的名次徽章 */
+
+    /* 動畫時間變數 */
+    --step-time: 120ms; /* 動畫每一步的過渡時間（預設 120ms）：JS 的 updateStepTime() 會依照播放速度動態覆寫，速度越快時間越短，避免上一步的顏色還沒變完下一步就開始 */
+
+}
+
+
+/* =========================================================
+   全域基礎設定（選項 C：夢幻粉紫網格桌面 × 暗黑硬邊復古視窗框）
+   ========================================================= */
+*,
+*::before,
+*::after { /* 星號「*」代表萬用選擇器，會抓到每一個 HTML 標籤；但它「不包含」偽元素，所以要另外寫 ::before 與 ::after 才會連 CSS 生成的偽元素一起套用 */
+
+    box-sizing: border-box; /* 盒模型計算方式：設定 width/height 時，把 padding（內距）和 border（邊框）都算在裡面，防止盒子被撐大跑版 */
+    margin: 0; /* 外距歸零：清除瀏覽器預設加在 body、h1、p、ul 等標籤外圍的空白距離 */
+    padding: 0; /* 內距歸零：清除瀏覽器預設加在標籤內部的留白 */
+
+}
+
+body { /* 針對整份網頁的最外層主體 <body> 設定基礎樣式 */
+
+    font-family: "jf-openhuninn", "Microsoft JhengHei", "PingFang TC", sans-serif; /* 字體候補清單（由左往右找）：先用雲端粉圓體，失敗再退回微軟正黑體、蘋方黑體，最後用系統預設無襯線字體（關鍵字不加引號） */
+    color: #1F172A; /* 全域預設文字顏色（深靛黑），沒特別改顏色的子元素都會自動繼承這個顏色 */
+    line-height: 1.6; /* 行高倍率：沒寫單位代表「目前字體大小的 1.6 倍」，讓多行文字上下呼吸不擁擠 */
+    padding-bottom: 48px; /* 網頁最底部留出 48px 內距，避免最下方的視窗緊貼螢幕底邊 */
+    background-color: #F6EEFF; /* 最底層背景底色（薰衣草淺紫），當上層背景圖透明時就會透出這個顏色 */
+    min-height: 100vh; /* 最小高度設為 100vh（100% 螢幕可視高度），確保內容少時背景也能撐滿整張螢幕、不會把暈光切成兩截 */
+
+    /* 製作背景網格線與雙色暈光（多層背景逗號分隔，越寫在前面的圖層越靠上層） */
+    background-image: 
+        linear-gradient(to right, rgba(168, 85, 247, 0.20) 0 1px, rgba(0, 0, 0, 0) 1px), /* 第1層（垂直網格線）：由左往右，0~1px 畫淡紫色（透明度20%），1px 之後全透明 */
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.20) 0 1px, rgba(0, 0, 0, 0) 1px), /* 第2層（水平網格線）：由上往下，0~1px 畫淡紫色，1px 之後全透明（rgba 最後一個 0 代表全透明，等同 transparent） */
+        radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.22), transparent 45%), /* 第3層（左上粉紅暈光）：正圓形（circle），圓心在離左15%、離上20%處，中心桃粉色漸層擴散到半徑 45% 處變全透明 */
+        radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.25), transparent 55%) /* 第4層（右下紫羅蘭暈光）：正圓形，圓心在離左85%、離上80%處，中心亮紫色漸層擴散到半徑 55% 處變全透明 */
+    ;
+
+    background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%; /* 依序對應上面4層圖層的尺寸：前兩層網格磁磚為 28px×28px（自動重複鋪滿整頁），後兩層暈光為整頁的 100% 寬×100% 高 */
+
+}
+
+
+/* =========================================================
+   1. 上方系統工具列 (<header class="menu">)
+   ========================================================= */
+.menu { /* 抓取 class="menu" 的頂部導覽列外框 */
+
+    background-color: var(--ink); /* 工具列背景底色（暗夜黑紫） */
+    border-bottom: 3px solid var(--ink); /* 只畫下邊框：粗細 3px、實線（solid）、暗黑色 */
+    box-shadow: 0 4px 0 rgba(244, 114, 182, 0.55); /* 外陰影 box-shadow: X軸位移(0) Y軸位移(4px) 模糊半徑(0=硬邊不模糊) 顏色(半透明桃粉) */
+    padding: 12px 20px; /* 內距（兩個值代表：上下 12px、左右 20px） */
+    position: sticky; /* 黏性定位：平時跟著網頁正常排隊，捲動到螢幕頂端時會吸住不消失 */
+    top: 0; /* 黏性定位觸發點：距離視窗頂端 0px 時開始吸住（sticky 必須搭配 top/bottom 才會生效） */
+    z-index: 50; /* 圖層疊放順序（數字越大越靠前），設為 50 確保往下捲動時下方視窗不會蓋過頂部選單 */
+
+}
+
+.menu nav { /* 後代選擇器（中間有空格）：抓取包在 .menu 裡面的 <nav> 標籤 */
+
+    max-width: 1280px; /* 最大寬度限制：在超大螢幕上最寬只到 1280px，避免按鈕拉得太散 */
+    margin: 0 auto; /* 外距（兩個值代表：上下 0、左右 auto 自動平分剩餘空間），這是區塊水平置中的標準寫法 */
+    display: flex; /* 開啟彈性盒子排版（Flexbox），讓裡面的 <a> 按鈕預設變成橫向排成一排 */
+    flex-wrap: wrap; /* 允許換行：當螢幕變窄、一排塞不下所有按鈕時，自動折行到下一排 */
+    justify-content: center; /* 主軸（橫向）對齊方式：讓整排按鈕在水平方向置中對齊 */
+    gap: 10px; /* 網格/彈性間距：讓每個按鈕彼此之間留出 10px 的縫隙（不會在最外圍多出空白） */
+
+}
+
+.menu-button { /* 抓取每一顆導覽選單按鈕（<a> 標籤） */
+
+    text-decoration: none; /* 移除文字裝飾線：消除 <a> 超連結預設自帶的藍色/紫色下底線 */
+    background-color: #FFFFFF; /* 按鈕未選中時的純白底色 */
+    border: 2px solid var(--ink); /* 四周邊框：粗細 2px、實線（solid）、暗黑色 */
+    box-shadow: 3px 3px 0 var(--pink); /* 硬邊陰影：往右偏移 3px、往下偏移 3px、模糊度 0、桃粉色 */
+    border-radius: 6px; /* 圓角半徑：四個角落磨圓 6px */
+    padding: 6px 16px; /* 內距：上下 6px、左右 16px */
+    min-width: 112px; /* 最小寬度：字數少的按鈕（如「首頁」）也至少有 112px 寬，視覺才整齊 */
+    display: flex; /* 在按鈕內部也開啟彈性排版，方便控制裡面的中文與英文兩個 <span> */
+    flex-direction: column; /* 改變主軸方向為「直向（由上往下）」，讓中文在上面、英文在下面 */
+    align-items: center; /* 交叉軸（此時為左右水平方向）置中對齊，讓中英文都水平置中 */
+    justify-content: center; /* 主軸（此時為上下垂直方向）置中對齊 */
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease; /* 過渡動畫：當位移、陰影或底色改變時，花 0.12 秒平滑漸變（ease 為先快後慢） */
+
+}
+
+.menu-button .zh-title { /* 後代選擇器：抓取選單按鈕裡面的中文標題 */
+
+    font-size: 0.96rem; /* 字體大小：rem 是相對於網頁根元素（預設 16px）的倍率，0.96rem 約 15.36px */
+    font-weight: bold; /* 字體粗細設為粗體 */
+    color: var(--ink); /* 文字顏色為暗夜黑紫 */
+
+}
+
+.menu-button .en-title { /* 後代選擇器：抓取選單按鈕裡面的英文副標題 */
+
+    font-size: 0.75rem; /* 字體大小縮小為 0.75rem（約 12px），與中文做出層次對比 */
+    font-family: "Consolas", monospace; /* 改用等寬程式碼字體（每個英文字母寬度相同），營造復古系統感 */
+    color: #7E22CE; /* 文字顏色為亮紫羅蘭色 */
+    margin-top: 1px; /* 上方外距 1px，與上面的中文拉開一點點呼吸空間 */
+
+}
+
+.menu-button:hover { /* 偽類選擇器 :hover：當滑鼠游標「懸停」在按鈕上方時觸發 */
+
+    background-color: #FCE7F3; /* 背景底色變成淡櫻花粉 */
+    transform: translate(-1px, -1px); /* 2D 位移變形：X軸往左移 1px、Y軸往上移 1px，營造按鈕浮起來的錯覺 */
+    box-shadow: 4px 4px 0 #A855F7; /* 陰影拉大成 4px 並換成亮紫色，配合按鈕浮起 */
+
+}
+
+.menu-button:active { /* 偽類選擇器 :active：當滑鼠左鍵「按下去不放」的那一瞬間觸發 */
+
+    transform: translate(2px, 2px); /* X軸往右移 2px、Y軸往下移 2px，做出按鈕被真實壓下去的物理凹陷感 */
+    box-shadow: 1px 1px 0 var(--ink); /* 陰影縮短為 1px，表示按鈕已經貼近背景桌面 */
+
+}
+
+/* 屬性選擇器 [aria-current="page"]：抓取帶有 aria-current="page" 屬性的按鈕，也就是「目前所在頁面」，讓它維持已壓下狀態並禁止點擊（樣式直接綁在語意屬性上，新頁面只要加 aria-current 就會自動套用，不必再另外寫 class） */
+.menu-button[aria-current="page"] {
+
+    background-color: var(--violet); /* 當前頁面按鈕固定亮起鮮明紫羅蘭底色 */
+    border-color: var(--ink); /* 邊框維持暗黑色 */
+    box-shadow: 1px 1px 0 var(--ink); /* 固定顯示「已壓下去」的 1px 短陰影 */
+    transform: translate(2px, 2px); /* 固定停留在「已壓下去」的右下位移位置 */
+    pointer-events: none; /* 指標事件設為 none：徹底禁止滑鼠點擊與 hover 反應（也因此不需要再寫 cursor，游標設定在 none 狀態下不會生效） */
+
+}
+
+.menu-button[aria-current="page"] .zh-title { /* 當前頁面按鈕裡面的中文標題 */
+
+    color: #FFFFFF; /* 文字改為純白色，在深紫底色上更清晰 */
+
+}
+
+.menu-button[aria-current="page"] .en-title { /* 當前頁面按鈕裡面的英文副標題 */
+
+    color: #FDE047; /* 文字改為亮黃色點綴，增加復古系統撞色感 */
+
+}
+
+
+/* =========================================================
+   共用：Retro OS 復古視窗外框與硬邊陰影
+   ========================================================= */
+.introduction,
+.compare-setting,
+.compare-board,
+.compare-result { /* 群組選擇器：同時設定「介紹區」、「比較設定區」、「賽跑動畫區」、「比較結果區」四個獨立視窗的共同外框（比較頁沒有程式碼視窗，所以換成這三個新視窗） */
+
+    background-color: #FFFFFF; /* 視窗內容區純白底色 */
+    border: 2.5px solid var(--ink); /* 2.5px 實心粗黑視窗邊框 */
+    border-radius: 10px; /* 視窗四個外角圓弧半徑 10px */
+    box-shadow: 6px 6px 0 var(--ink); /* 往右下偏移 6px 的純黑硬邊立體陰影 */
+    position: relative; /* 相對定位：本身位置不變，但會成為內部「絕對定位（absolute）」子元素的座標原點 */
+    overflow: hidden; /* 超出隱藏：把內部貼邊的背景漸層（例如頂部標題列）裁切在 10px 圓角裡面，不會刺出尖角 */
+
+}
+
+/* 偽元素 ::before：不需要在 HTML 寫標籤，CSS 自動在每個視窗最頂端生成一條「.exe 標題列」 */
+.introduction::before,
+.compare-setting::before,
+.compare-board::before,
+.compare-result::before { /* 比較頁的四個視窗都要有標題列 */
+
+    display: block; /* 偽元素預設是行內元素，改成 block（區塊元素）才會自動撐滿視窗 100% 寬度 */
+    font-family: "Consolas", "Courier New", monospace; /* 使用等寬程式碼字體 */
+    font-size: 0.85rem; /* 標題列字體大小約 13.6px */
+    font-weight: bold; /* 粗體字 */
+    letter-spacing: 0.5px; /* 字元間距：每個字之間多留 0.5px 空隙 */
+    padding: 7px 14px; /* 標題列上下內距 7px、左右內距 14px */
+    border-bottom: 2.5px solid var(--ink); /* 標題列正下方的 2.5px 分隔黑線 */
+
+}
+
+/* 偽元素 ::after：自動在每個視窗右上角生成復古作業系統的「最小化、最大化、關閉」裝飾按鈕 */
+.introduction::after,
+.compare-setting::after,
+.compare-board::after,
+.compare-result::after { /* 比較頁的四個視窗都要有右上角的裝飾按鈕 */
+
+    content: "—  □  ×"; /* 偽元素必填屬性：設定要顯示在畫面上的文字內容 */
+    position: absolute; /* 絕對定位：脫離正常文件流，根據最近一層有設 relative 的父層（也就是視窗外框）來定位 */
+    top: 5px; /* 距離視窗頂部邊框內側 5px */
+    right: 12px; /* 距離視窗右側邊框內側 12px */
+    font-family: "Consolas", monospace; /* 等寬字體讓三個符號寬度均勻 */
+    font-size: 0.85rem; /* 符號大小 */
+    font-weight: bold; /* 粗體 */
+    padding: 1px 8px; /* 裝飾框上下 1px、左右 8px 內距 */
+    border-radius: 4px; /* 裝飾框微圓角 4px */
+    border: 1.5px solid var(--ink); /* 1.5px 細黑框 */
+    background-color: #FFFFFF; /* 純白底色 */
+    color: var(--ink); /* 暗黑符號色 */
+    pointer-events: none; /* 純視覺裝飾，設定滑鼠穿透不攔截點擊 */
+
+}
+
+
+/* =========================================================
+   2. 中上方演算法原理介紹視窗 (<section class="introduction">)
+   ========================================================= */
+.introduction { /* 針對中上方原理介紹視窗的個別尺寸與間距設定 */
+
+    max-width: 1280px; /* 最大寬度 1280px，與上方工具列、下方雙欄工作區左右完全對齊 */
+    margin: 24px auto 0; /* 外距（三個值代表：上 24px、左右 auto 水平置中、下 0） */
+    padding: 0 0 22px 0; /* 內距（四個值順時針：上 0、右 0、下 22px、左 0）；上方留 0 讓偽元素標題列能緊貼視窗頂邊 */
+
+}
+
+.introduction::before { /* 單獨設定介紹視窗頂部標題列的專屬文字與漸層色 */
+
+    content: "✦ 演算法原理說明"; /* 填入專屬檔名標題 */
+    background: linear-gradient(90deg, var(--pink), var(--lavender)); /* 線性漸層：90deg（由左往右）從桃粉色漸變到薰衣草紫 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.intr-title { /* 演算法主標題 <h1> */
+
+    font-size: 1.65rem; /* 主標題放大至約 26.4px */
+    color: var(--ink); /* 深黑紫文字 */
+    padding: 18px 26px 6px; /* 內距（三個值代表：上 18px、左右 26px、下 6px） */
+    text-shadow: 2px 2px 0 #F5D0FE; /* 文字陰影：往右 2px、往下 2px、模糊度 0、淡粉紫硬邊陰影 */
+
+}
+
+.intr-subtitle { /* 原理小標題 <h2> */
+
+    font-size: 1.08rem; /* 小標題字體約 17.3px */
+    color: var(--violet); /* 紫羅蘭重點色 */
+    padding: 0 26px 6px; /* 上 0、左右 26px、下 6px */
+
+}
+
+.intr-text { /* 原理說明內文 <p> */
+
+    font-size: 0.98rem; /* 內文字體約 15.7px，閱讀最舒適 */
+    color: #2E2640; /* 深灰紫色文字，比純黑柔和 */
+    padding: 0 26px 14px; /* 上 0、左右 26px、下 14px */
+
+}
+
+.intr-complexity { /* 複雜度標籤群組外框 <div> */
+
+    display: flex; /* 開啟彈性排版，讓裡面的四個複雜度 <span> 橫向並排 */
+    flex-wrap: wrap; /* 螢幕變窄時自動換行，不會擠出視窗 */
+    gap: 10px; /* 每個膠囊標籤彼此間隔 10px */
+    padding: 0 26px; /* 上下 0、左右 26px，與上方文字左邊切齊 */
+
+}
+
+.intr-complexity span { /* 複雜度群組裡面的每一個 <span> 膠囊標籤 */
+
+    background-color: #FAF5FF; /* 極淺紫底色 */
+    color: var(--ink); /* 深黑紫文字 */
+    border: 2px solid var(--ink); /* 2px 實心黑框 */
+    box-shadow: 3px 3px 0 var(--lavender); /* 往右下偏移 3px 的薰衣草紫硬邊陰影 */
+    padding: 4px 14px; /* 上下內距 4px、左右內距 14px */
+    border-radius: 6px; /* 圓角 6px */
+    font-size: 0.88rem; /* 標籤字體約 14px */
+    font-weight: bold; /* 粗體字 */
+
+}
+
+
+
+/* =========================================================
+   控制列（共用單頁的滑桿與按鈕樣式）
+   ========================================================= */
+/* 控制列（滑桿 + 復古立體按鈕） */
+.animation-control { /* 左視窗上方的操作控制區 */
+
+    display: flex; /* 開啟彈性排版 */
+    flex-direction: column; /* 垂直排列：上方放「拉桿區」、下方放「四顆按鈕區」 */
+    gap: 14px; /* 上下兩排控制項間隔 14px */
+    padding: 18px 22px 16px; /* 上 18px、左右 22px、下 16px */
+    border-top: 2px dashed #D8B4FE; /* 比較頁的控制列在設定區最下方，所以改成「上方」畫一條 2px 紫色虛線，和上面的勾選區做視覺區隔 */
+    background-color: #FCF9FF; /* 極淡紫背景底色 */
+
+}
+
+.control-slider { /* 包住「資料筆數」與「播放速度」兩組滑桿的容器 */
+
+    display: flex; /* 開啟彈性排版，讓標籤與拉桿橫向排開 */
+    flex-wrap: wrap; /* 視窗變窄時自動換行 */
+    align-items: center; /* 垂直方向置中對齊，讓文字、數字框與滑桿中心線在同一個水平高度 */
+    gap: 12px 18px; /* 兩個值代表：上下換行間距 12px、左右元素間距 18px */
+    font-size: 0.94rem; /* 標籤文字大小 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.control-slider output { /* 抓取 <output> 標籤：顯示目前數值（如 30、1.0）的小方框（HTML 已從 <span> 改成語意更正確的 <output>，所以選擇器也要跟著改） */
+
+    display: inline-block; /* <output> 預設是行內元素，改成行內區塊：既能跟文字排在同一行，又能設定 min-width 與上下 padding */
+    min-width: calc(4ch + 13px); /* 固定最小寬度：4 個等寬字元（如 4.75、0.25、100）+ 左右內距 10px + 邊框 3px，數值變化時後面的滑桿才不會跟著左右抖動 */
+    text-align: center; /* 數字在方框內水平置中 */
+    background-color: #FCE7F3; /* 櫻花粉底色 */
+    border: 1.5px solid var(--ink); /* 1.5px 細黑框 */
+    border-radius: 4px; /* 微圓角 4px */
+    padding: 0 5px; /* 上下 0、左右 5px 內距 */
+    color: #DB2777; /* 深桃紅色數字 */
+    font-family: "Consolas", monospace; /* 等寬數字字體 */
+
+}
+
+.control-slider input[type="range"] { /* 屬性選擇器：抓取 type="range" 的滑桿元件 */
+
+    accent-color: #DB2777; /* 現代 CSS 屬性：直接把瀏覽器原生滑桿的圓鈕與進度條染成桃紅色 */
+    cursor: pointer; /* 滑鼠移上去變成可拖曳的手型游標 */
+
+}
+
+.control-button { /* 包住「重播、上一步、開始、下一步」四顆按鈕的容器 */
+
+    display: flex; /* 橫向並排 */
+    flex-wrap: wrap; /* 窄螢幕時自動換行 */
+    gap: 10px; /* 按鈕彼此間隔 10px */
+
+}
+
+.control-button button { /* 後代選擇器：統一設定四顆操作按鈕的外觀 */
+
+    flex: 1; /* 彈性伸展係數設為 1：讓四顆按鈕自動平均瓜分整排的寬度 */
+    min-width: 82px; /* 最小寬度 82px，防止按鈕縮得太窄把字擠斷 */
+    padding: 8px 14px; /* 上下內距 8px、左右內距 14px */
+    border: 2px solid var(--ink); /* 2px 實心黑框 */
+    border-radius: 6px; /* 圓角 6px */
+    background-color: #FFFFFF; /* 純白底色 */
+    box-shadow: 3px 3px 0 var(--ink); /* 3px 硬邊黑影 */
+    color: var(--ink); /* 深黑紫文字 */
+    font-family: inherit; /* 強制繼承父層（body）的粉圓體（瀏覽器預設 button 不會繼承字體，必須寫 inherit） */
+    font-size: 0.94rem; /* 按鈕文字大小 */
+    font-weight: bold; /* 粗體字 */
+    cursor: pointer; /* 滑鼠移上去顯示手型游標 */
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease; /* 按壓與變色過渡動畫 */
+
+}
+
+/* 複合偽類 :hover:not(:disabled)：滑鼠懸停「且」按鈕沒有被禁用（disabled）時才觸發浮起效果 */
+.control-button button:hover:not(:disabled) {
+
+    background-color: #F3E8FF; /* 底色變成淡薰衣草紫 */
+    transform: translate(-1px, -1px); /* 往左上微浮起 1px */
+    box-shadow: 4px 4px 0 var(--ink); /* 陰影拉長成 4px */
+
+}
+
+/* 當按鈕可用且滑鼠按下去時 */
+.control-button button:active:not(:disabled) {
+
+    transform: translate(2px, 2px); /* 往右下壓陷 2px */
+    box-shadow: 1px 1px 0 var(--ink); /* 陰影縮短成 1px */
+
+}
+
+/* 偽類 :disabled：當 JS 把按鈕設為禁用狀態（例如第 0 步時的「上一步」） */
+.control-button button:disabled {
+
+    opacity: 0.42; /* 整體不透明度降為 42%（半透明灰暗感） */
+    cursor: not-allowed; /* 滑鼠游標變成紅色禁止符號 */
+    box-shadow: 1px 1px 0 var(--ink); /* 陰影貼平，表示無法按壓 */
+
+}
+
+/* 刷新按鈕（愛心雙向循環 SVG 圖示樣式） */
+#button-reset { /* ID 選擇器（#開頭）：單獨調整重播/刷新按鈕 */
+
+    display: inline-flex; /* 彈性排版讓內部 SVG 圖示精準置中 */
+    align-items: center; /* 垂直置中 */
+    justify-content: center; /* 水平置中 */
+
+}
+
+#button-reset .icon-refresh { /* 刷新按鈕裡面的 <svg class="icon-refresh"> 向量圖 */
+
+    width: 28px; /* 圖示寬度 28px */
+    height: 26px; /* 圖示高度 26px */
+    display: block; /* 消除行內 SVG 底部預設的微小空隙 */
+    transition: transform 0.25s ease; /* 旋轉與縮放過渡時間 0.25 秒 */
+
+}
+
+#button-reset:hover .icon-refresh { /* 滑鼠移到刷新按鈕上時，讓裡面的 SVG 圖示旋轉 */
+
+    transform: rotate(24deg) scale(1.06); /* 順時針旋轉 24 度（rotate）並放大 1.06 倍（scale） */
+
+}
+
+#button-reset .heart-fill { /* SVG 裡面的愛心填色路徑 */
+
+    fill: var(--red); /* SVG 專用填色屬性（類似 background-color），填入猩紅色 */
+
+}
+
+#button-reset .heart-shine { /* SVG 裡面愛心左上角的白色反光弧線 */
+
+    fill: none; /* 不填滿內部顏色，只畫線條 */
+    stroke: #FFFFFF; /* SVG 專用描邊顏色屬性，設為純白色 */
+    stroke-width: 4; /* 線條粗細為 4 單位 */
+    stroke-linecap: round; /* 線條兩端端點磨成圓頭（round） */
+
+}
+
+#button-reset .loop-line { /* SVG 裡面外圈的雙向循環箭頭線條 */
+
+    fill: none; /* 不填滿內部 */
+    stroke: var(--ink); /* 描邊顏色為暗夜黑紫 */
+    stroke-width: 7.5; /* 線條加粗為 7.5 單位，強化復古粗線感 */
+    stroke-linecap: round; /* 線條端點圓頭 */
+    stroke-linejoin: round; /* 箭頭轉折尖角處圓滑連接 */
+
+}
+
+/* 開始/暫停主按鈕（用桃粉色凸顯主要操作） */
+#button-play {
+
+    background-color: var(--pink); /* 桃粉色底色 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+#button-play:hover:not(:disabled) { /* 滑鼠移到開始按鈕上時 */
+
+    background-color: #EC4899; /* 加深為亮桃紅 */
+    color: #FFFFFF; /* 文字反白 */
+
+}
+
+.bar { /* JS 動態生成的每一根排序長條 (<div class="bar">) */
+
+    flex: 1; /* 自動平分寬度：不管選 2 筆還是 100 筆資料，所有長條會自動平均分配畫布總寬度 */
+    background-color: var(--lavender); /* 預設狀態（等待排序）：夢幻薰衣草紫 */
+    border-top: 2px solid #F5D0FE; /* 長條最頂端加一條 2px 亮粉紫高光邊，增加立體層次 */
+    border-radius: 3px 3px 0 0; /* 圓角（四個值順時針：左上 3px、右上 3px、右下 0、左下 0），上方圓角、底部平貼地板 */
+    transition: height var(--step-time) ease, background-color var(--step-time) ease; /* 長條高度變化或切換顏色時平滑過渡，時間由 --step-time 決定（1 倍速 120ms，5 倍速自動縮短為約 26ms） */
+
+}
+
+.bar.comparing { /* 複合選擇器（無空格）：同時擁有 bar 與 comparing 兩個 class 的長條 */
+
+    background-color: var(--sky); /* 比較中狀態：天使冰藍色 */
+    border-top-color: #E0F2FE; /* 頂端高光改為極淺冰藍 */
+
+}
+
+.bar.swapping { /* 同時擁有 bar 與 swapping 兩個 class 的長條 */
+
+    background-color: var(--red); /* 交換／移動／寫入狀態：警告猩紅色（這一步改變了陣列的長條） */
+    border-top-color: #FFE4E6; /* 頂端高光改為極淺粉紅 */
+
+}
+
+/* 比較頁：各排序法自己的「特殊標記」（JS 會幫它加上 special 這個 class；統一取代各單頁的 minimum、key、pivot、merged） */
+.bar.special { /* 同時擁有 bar 與 special 兩個 class 的長條 */
+
+    background-color: var(--amber); /* 特殊標記狀態：琥珀黃色（選擇排序的最小值、插入排序的待插入值、快速排序的基準值、合併排序的已合併） */
+    border-top-color: #FEF3C7; /* 頂端高光改為極淺奶油黃 */
+
+}
+
+/* 不在目前處理區間裡的長條（JS 會幫它加上 outside 這個 class；只有快速排序、合併排序會用到） */
+.bar.outside { /* 同時擁有 bar 與 outside 兩個 class 的長條 */
+
+    background-color: var(--faded); /* 非目前區間狀態：半透明薰衣草紫，用顏色變淡（而不是 opacity）是因為 .bar 的 transition 已經有 background-color，切換時就會自動平滑過渡 */
+    border-top-color: rgba(245, 208, 254, 0.35); /* 頂端高光也一起變淡，才不會只剩一條很亮的線 */
+
+}
+
+.bar.sorted { /* 同時擁有 bar 與 sorted 兩個 class 的長條 */
+
+    background-color: var(--mint); /* 排序完成歸位狀態：薄荷青綠色 */
+    border-top-color: #D1FAE5; /* 頂端高光改為極淺薄荷綠 */
+
+}
+
+/* 六種狀態圖例（比較頁把五種排序法的狀態統一成六種顏色） */
+.chart-icon { /* 畫布下方的六種狀態圖例說明列 */
+
+    display: flex; /* 橫向並排 */
+    flex-wrap: wrap; /* 窄螢幕自動換行 */
+    justify-content: center; /* 水平置中 */
+    gap: 16px; /* 六個圖例膠囊彼此間隔 16px（放不下一排時，上面的 flex-wrap 會自動換行） */
+    margin: 16px 22px 0; /* 上 16px（和上面的賽跑網格拉開距離）、左右 22px、下 0 */
+    font-size: 0.88rem; /* 文字大小 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.chart-icon > span { /* 子代選擇器 ">"：只抓 .chart-icon 的「直接」子層（也就是外層膠囊）；若寫成空格（後代選擇器）會連膠囊裡面的圓點 <span> 也一起抓到，並因優先權較高而蓋掉圓點的顏色 */
+
+    display: inline-flex; /* 行內彈性容器：讓裡面的圓點跟文字完美水平垂直置中對齊 */
+    align-items: center; /* 垂直置中 */
+    gap: 6px; /* 圓點與文字之間留 6px 間距 */
+    background-color: #FAF5FF; /* 極淺紫底色 */
+    border: 1.5px solid var(--ink); /* 1.5px 細黑框 */
+    border-radius: 999px; /* 設超大圓角值（999px）可將長方形兩端變成完美的半圓膠囊狀 */
+    padding: 3px 12px; /* 上下內距 3px、左右內距 12px */
+
+}
+
+/* 六個圓點共用的外觀：HTML 已把圓點從 <i> 改成 <span>，所以直接用 class 選取，不再依賴標籤名稱（比較頁用 .dot-special 統一表示特殊標記） */
+.dot-sorted,
+.dot-special,
+.dot-comparing,
+.dot-swapping,
+.dot-unsorted,
+.dot-outside {
+
+    display: inline-block; /* 轉為行內區塊，才能設定寬高 */
+    width: 12px; /* 圓點寬度 12px */
+    height: 12px; /* 圓點高度 12px */
+    border-radius: 50%; /* 寬高相等搭配 50% 圓角，即可畫出正圓形 */
+    border: 1.5px solid var(--ink); /* 圓點外圍加一圈 1.5px 細黑框，跟復古風格一致 */
+
+}
+
+.dot-sorted    { background-color: var(--mint); } /* 排序完成圓點：薄荷青綠 */
+.dot-special   { background-color: var(--amber); } /* 特殊標記圓點：琥珀黃 */
+.dot-comparing { background-color: var(--sky); } /* 比較中圓點：天使冰藍 */
+.dot-swapping  { background-color: var(--red); } /* 交換／移動／寫入圓點：警告猩紅 */
+.dot-unsorted  { background-color: var(--lavender); } /* 等待排序圓點：薰衣草紫 */
+.dot-outside   { background-color: var(--faded); } /* 非目前區間圓點：半透明薰衣草紫 */
+
+
+/* =========================================================
+   3. 比較頁主要區域 (<main class="workspace">)：由上到下排列設定、賽跑、結果三個視窗
+   ========================================================= */
+.workspace { /* 包住三個視窗的大容器（比較頁改成上下排列，不再是左右雙欄） */
+
+    max-width: 1280px; /* 與上方區塊保持相同的 1280px 寬度基準 */
+    margin: 22px auto 0; /* 上外距 22px（與介紹視窗拉開距離）、左右置中、下外距 0 */
+    display: flex; /* 開啟彈性排版 */
+    flex-direction: column; /* 主軸改為直向：設定、賽跑、結果三個視窗由上往下疊放 */
+    gap: 22px; /* 視窗之間留出 22px 的桌面間距 */
+
+}
+
+
+/* ---------------------------------------------------------
+   3-1. 比較設定視窗 (<section class="compare-setting">)
+   --------------------------------------------------------- */
+.compare-setting::before { /* 設定視窗頂部標題列專屬樣式 */
+
+    content: "⚙ 比較設定"; /* 設定視窗專屬標題文字 */
+    background: linear-gradient(90deg, var(--pink), var(--lavender)); /* 90deg（由左往右）從桃粉色漸變到薰衣草紫 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.setting-group { /* 一組設定（「選擇排序法」或「資料分佈」）的橫列容器 */
+
+    display: flex; /* 開啟彈性排版，讓標題與選項橫向排開 */
+    flex-wrap: wrap; /* 視窗變窄時自動換行 */
+    align-items: center; /* 垂直置中對齊 */
+    gap: 10px 14px; /* 上下換行間距 10px、左右間距 14px */
+    padding: 16px 22px 0; /* 上 16px、左右 22px、下 0 */
+
+}
+
+.setting-title { /* 「選擇排序法：」「資料分佈：」標題文字 */
+
+    min-width: 112px; /* 固定最小寬度，讓兩組設定的選項左邊切齊 */
+    font-size: 0.96rem; /* 文字大小 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.setting-options { /* 包住所有膠囊選項的容器 */
+
+    display: flex; /* 橫向並排 */
+    flex-wrap: wrap; /* 放不下時自動換行 */
+    gap: 10px; /* 膠囊彼此間隔 10px */
+
+}
+
+.option-chip { /* 每一個可勾選的膠囊選項（<label> 包住 checkbox 或 radio，點文字也能勾選） */
+
+    display: inline-flex; /* 行內彈性容器：讓勾選框跟文字水平垂直置中 */
+    align-items: center; /* 垂直置中 */
+    gap: 6px; /* 勾選框與文字間隔 6px */
+    padding: 5px 14px; /* 上下內距 5px、左右內距 14px */
+    border: 2px solid var(--ink); /* 2px 實心黑框 */
+    border-radius: 999px; /* 超大圓角，兩端變成半圓膠囊狀 */
+    background-color: #FFFFFF; /* 未勾選時純白底色 */
+    box-shadow: 2px 2px 0 var(--ink); /* 2px 硬邊黑影 */
+    color: var(--ink); /* 深黑紫文字 */
+    font-size: 0.92rem; /* 文字大小 */
+    font-weight: bold; /* 粗體字 */
+    cursor: pointer; /* 滑鼠手型游標，提示可以點 */
+    user-select: none; /* 連點時不會反白選到文字 */
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease; /* 勾選時底色、位移平滑過渡 */
+
+}
+
+.option-chip:hover { /* 滑鼠移到膠囊上時 */
+
+    background-color: #FCE7F3; /* 淡櫻花粉底色 */
+
+}
+
+.option-chip input { /* 膠囊裡面的 checkbox 或 radio */
+
+    width: 15px; /* 勾選框寬度 */
+    height: 15px; /* 勾選框高度 */
+    margin: 0; /* 清除瀏覽器預設外距，才能和文字對齊 */
+    accent-color: var(--violet); /* 把瀏覽器原生勾選框染成紫羅蘭色 */
+    cursor: pointer; /* 手型游標 */
+
+}
+
+/* :has() 選擇器：「裡面的 input 被勾選」的膠囊，整顆亮起紫色（和語言按鈕的選中狀態一致） */
+.option-chip:has(input:checked) {
+
+    background-color: var(--violet); /* 選中時亮起紫羅蘭底色 */
+    color: #FFFFFF; /* 文字變純白 */
+    transform: translate(1px, 1px); /* 往右下微壓 1px，呈現已按下的狀態 */
+    box-shadow: 1px 1px 0 var(--ink); /* 陰影縮短為 1px */
+
+}
+
+.option-chip:has(input:checked) input { /* 選中時的勾選框 */
+
+    accent-color: var(--gold); /* 改成亮金黃，在紫色底上比較看得清楚 */
+
+}
+
+.compare-setting .animation-control { /* 設定視窗裡的滑桿與按鈕區（共用單頁的 .animation-control 樣式） */
+
+    margin-top: 16px; /* 和上面的勾選區拉開 16px */
+
+}
+
+
+/* ---------------------------------------------------------
+   3-2. 賽跑動畫視窗 (<section class="compare-board">)
+   --------------------------------------------------------- */
+.compare-board { /* 賽跑動畫視窗個別設定 */
+
+    padding-bottom: 20px; /* 視窗最底部留出 20px 內距 */
+
+}
+
+.compare-board::before { /* 賽跑視窗頂部標題列專屬樣式 */
+
+    content: "♥ 同步賽跑動畫"; /* 賽跑視窗專屬標題文字 */
+    background: linear-gradient(90deg, var(--lavender), #818CF8); /* 90deg（由左往右）從薰衣草紫漸變到靛藍色（和單頁的動畫視窗同色系） */
+    color: #FFFFFF; /* 純白文字 */
+    text-shadow: 1px 1px 0 var(--ink); /* 白字加 1px 黑邊陰影，提升清晰度 */
+
+}
+
+.race-status { /* 賽跑狀態說明列（目前第幾步、誰跑完了） */
+
+    margin: 16px 22px 0; /* 上 16px、左右 22px、下 0 */
+    padding: 10px 16px; /* 上下內距 10px、左右內距 16px */
+    min-height: 48px; /* 固定最小高度，文字變長時版面才不會上下跳動 */
+    display: flex; /* 開啟彈性排版 */
+    align-items: center; /* 文字垂直置中 */
+    background-color: #FFF1F2; /* 淡玫瑰粉底色（和單頁的解說框一致） */
+    border: 2px solid var(--ink); /* 2px 實心黑框 */
+    border-radius: 8px; /* 圓角 8px */
+    box-shadow: 4px 4px 0 var(--red); /* 4px 猩紅色硬邊陰影 */
+    font-size: 0.94rem; /* 文字大小 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.race-grid { /* 放所有排序法小視窗的網格容器 */
+
+    display: grid; /* 開啟網格排版 */
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* 自動決定一排放幾個：每個至少 340px 寬，剩下的空間平均分配（1280px 寬時一排 3 個） */
+    gap: 18px; /* 小視窗彼此間隔 18px */
+    margin: 18px 22px 0; /* 上 18px、左右 22px、下 0 */
+
+}
+
+.race-panel { /* 每個排序法的小視窗（<article class="race-panel">，由 JS 產生） */
+
+    display: flex; /* 開啟彈性排版 */
+    flex-direction: column; /* 垂直排列：標題、複雜度、統計、長條圖、進度條由上往下 */
+    gap: 10px; /* 每一列間隔 10px */
+    padding: 12px 14px 14px; /* 上 12px、左右 14px、下 14px */
+    background-color: #FCF9FF; /* 極淡紫底色 */
+    border: 2px solid var(--ink); /* 2px 實心黑框 */
+    border-radius: 8px; /* 圓角 8px */
+    box-shadow: 4px 4px 0 var(--lavender); /* 進行中：薰衣草紫硬邊陰影 */
+    transition: box-shadow 0.2s ease; /* 跑完時陰影顏色平滑變化 */
+
+}
+
+.race-panel.is-finished { /* 已經跑完的小視窗（JS 加上 is-finished） */
+
+    box-shadow: 4px 4px 0 var(--mint); /* 陰影變成薄荷綠，一眼看出誰跑完了 */
+
+}
+
+.race-panel.is-first { /* 第 1 名的小視窗（JS 加上 is-first） */
+
+    box-shadow: 4px 4px 0 var(--gold); /* 陰影變成亮金黃 */
+
+}
+
+.panel-head { /* 小視窗標題列：中文名、英文名、名次 */
+
+    display: flex; /* 橫向並排 */
+    align-items: center; /* 垂直置中 */
+    gap: 8px; /* 間隔 8px */
+
+}
+
+.panel-name { /* 排序法中文名稱 */
+
+    font-size: 1.05rem; /* 文字大小 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.panel-en { /* 排序法英文名稱 */
+
+    font-family: "Consolas", monospace; /* 等寬字體，和選單的英文副標題一致 */
+    font-size: 0.8rem; /* 縮小一點 */
+    color: #7E22CE; /* 亮紫羅蘭色 */
+
+}
+
+.panel-rank { /* 名次徽章（進行中／第 N 名） */
+
+    margin-left: auto; /* Flexbox 推擠：吃掉左邊剩餘空間，把徽章推到最右邊 */
+    padding: 2px 10px; /* 上下內距 2px、左右內距 10px */
+    border: 1.5px solid var(--ink); /* 1.5px 細黑框 */
+    border-radius: 999px; /* 膠囊狀 */
+    background-color: #FFFFFF; /* 進行中：純白底色 */
+    font-size: 0.82rem; /* 文字大小 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+    white-space: nowrap; /* 不換行，避免「第 1 名」被拆成兩行 */
+
+}
+
+.race-panel.is-finished .panel-rank { /* 跑完後的名次徽章 */
+
+    background-color: var(--mint); /* 薄荷綠底色 */
+
+}
+
+.race-panel.is-first .panel-rank { /* 第 1 名的名次徽章 */
+
+    background-color: var(--gold); /* 亮金黃底色 */
+
+}
+
+.panel-complexity { /* 四個複雜度小標籤的容器 */
+
+    display: flex; /* 橫向並排 */
+    flex-wrap: wrap; /* 放不下時自動換行 */
+    gap: 6px; /* 標籤間隔 6px */
+
+}
+
+.panel-complexity span { /* 每一個複雜度小標籤 */
+
+    padding: 2px 8px; /* 上下內距 2px、左右內距 8px */
+    border: 1.5px solid var(--ink); /* 1.5px 細黑框 */
+    border-radius: 4px; /* 微圓角 */
+    background-color: #FAF5FF; /* 極淺紫底色（和介紹區的複雜度膠囊同色） */
+    font-size: 0.76rem; /* 小字 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.panel-stats { /* 即時統計：比較次數、交換次數、步數 */
+
+    display: flex; /* 橫向並排 */
+    flex-wrap: wrap; /* 放不下時自動換行 */
+    gap: 4px 14px; /* 上下 4px、左右 14px */
+    font-size: 0.86rem; /* 文字大小 */
+    font-weight: bold; /* 粗體字 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.panel-stats strong { /* 統計數字 */
+
+    margin-left: 3px; /* 和前面的文字留一點距離 */
+    font-family: "Consolas", monospace; /* 等寬數字，數字變化時寬度才不會一直跳 */
+    color: #DB2777; /* 深桃紅色（和單頁的統計數字一致） */
+
+}
+
+.panel-chart { /* 小視窗裡的長條圖畫布（縮小版的 .animation-chart） */
+
+    height: 170px; /* 固定高度 170px（必須給明確高度，長條的 height: 百分比 才有依據） */
+    padding: 10px 8px 0; /* 上 10px、左右 8px、下 0（長條貼齊地板） */
+    display: flex; /* 讓長條橫向並排 */
+    align-items: flex-end; /* 長條從底部往上長 */
+    gap: 1px; /* 小視窗比較窄，長條間隔縮小成 1px */
+    background-color: var(--ink); /* 深黑紫舞台底色 */
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), /* 極淡白垂直網格線 */
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px); /* 極淡白水平網格線 */
+    background-size: 16px 16px; /* 網格每格 16px（比單頁的 20px 小一點，配合小畫布） */
+    border: 2px solid var(--ink); /* 2px 黑框 */
+    border-radius: 6px; /* 圓角 6px */
+    overflow: hidden; /* 裁切超出圓角的部分 */
+
+}
+
+.panel-chart .bar { /* 小畫布裡的長條（沿用 .bar 的顏色與過渡，只調整細節） */
+
+    border-top-width: 1px; /* 長條很細，頂端高光改成 1px 才不會整根都是高光 */
+    border-radius: 1px 1px 0 0; /* 圓角縮小成 1px */
+
+}
+
+.panel-progress { /* 進度條外框：顯示目前跑到自己全部步數的幾 % */
+
+    height: 8px; /* 高度 8px */
+    border: 1.5px solid var(--ink); /* 1.5px 細黑框 */
+    border-radius: 999px; /* 膠囊狀 */
+    background-color: #FFFFFF; /* 純白底色 */
+    overflow: hidden; /* 裡面的進度條不會超出圓角 */
+
+}
+
+.panel-progress-bar { /* 進度條本體（寬度由 JS 設定成百分比） */
+
+    width: 0; /* 一開始是 0% */
+    height: 100%; /* 撐滿外框高度 */
+    background: linear-gradient(90deg, var(--pink), var(--violet)); /* 由左往右桃粉漸變到紫羅蘭 */
+    transition: width var(--step-time) linear; /* 寬度變化時跟著動畫速度平滑過渡 */
+
+}
+
+.race-panel.is-finished .panel-progress-bar { /* 跑完後的進度條 */
+
+    background: var(--mint); /* 變成薄荷綠，代表 100% 完成 */
+
+}
+
+
+/* ---------------------------------------------------------
+   3-3. 比較結果視窗 (<section class="compare-result">)
+   --------------------------------------------------------- */
+.compare-result { /* 比較結果視窗個別設定 */
+
+    padding-bottom: 20px; /* 視窗最底部留出 20px 內距 */
+
+}
+
+.compare-result::before { /* 結果視窗頂部標題列專屬樣式 */
+
+    content: "✦ 比較結果"; /* 結果視窗專屬標題文字 */
+    background: linear-gradient(90deg, var(--ink), #4C1D95); /* 90deg（由左往右）從暗夜黑漸變到深紫羅蘭（和單頁的程式碼視窗同色系） */
+    color: var(--pink); /* 桃粉色標題文字 */
+
+}
+
+.result-wrap { /* 包住表格的外框：表格太寬時可以左右捲動 */
+
+    margin: 18px 22px 0; /* 上 18px、左右 22px、下 0 */
+    border: 2px solid var(--ink); /* 2px 實心黑框 */
+    border-radius: 8px; /* 圓角 8px */
+    overflow-x: auto; /* 水平溢出時出現捲軸（手機上表格比螢幕寬） */
+
+}
+
+.result-table { /* 結果表格 */
+
+    width: 100%; /* 撐滿外框寬度 */
+    min-width: 860px; /* 最小寬度：10 個欄位至少要這麼寬才不會擠在一起，比這窄就改成左右捲動 */
+    border-collapse: collapse; /* 相鄰儲存格的框線合併成一條 */
+    font-size: 0.9rem; /* 文字大小 */
+    color: var(--ink); /* 深黑紫文字 */
+
+}
+
+.result-table th { /* 表頭儲存格 */
+
+    padding: 9px 10px; /* 上下 9px、左右 10px */
+    background-color: var(--ink); /* 深黑紫底色 */
+    color: #FFFFFF; /* 純白文字 */
+    font-weight: bold; /* 粗體字 */
+    white-space: nowrap; /* 表頭不換行 */
+
+}
+
+.result-table td { /* 內容儲存格 */
+
+    padding: 8px 10px; /* 上下 8px、左右 10px */
+    text-align: center; /* 置中對齊 */
+    border-top: 1.5px solid #E9D5FF; /* 每一列上方一條淡紫分隔線 */
+    white-space: nowrap; /* 不換行 */
+
+}
+
+.result-table tbody tr:nth-child(even) { /* 偶數列 */
+
+    background-color: #FAF5FF; /* 極淺紫底色，做出斑馬紋方便閱讀 */
+
+}
+
+.result-table tbody tr.is-first { /* 第 1 名那一列（JS 加上 is-first） */
+
+    background-color: #FEF9C3; /* 淡金黃底色 */
+
+}
+
+.result-table td.algo-name { /* 「排序法」欄位 */
+
+    text-align: left; /* 名稱靠左對齊比較好讀 */
+    font-weight: bold; /* 粗體字 */
+
+}
+
+.result-table td.is-pending { /* 還沒跑完的欄位（顯示「進行中」或「—」） */
+
+    color: #9CA3AF; /* 灰色文字，和已經有結果的數字做出區別 */
+
+}
+
+.result-note { /* 表格下方的說明文字 */
+
+    margin: 12px 22px 0; /* 上 12px、左右 22px、下 0 */
+    font-size: 0.86rem; /* 小一點的文字 */
+    color: #4B5563; /* 深灰色 */
+    line-height: 1.6; /* 行高 1.6 倍 */
+
+}
+
+
+/* =========================================================
+   4. 響應式設計：窄螢幕（平板/手機）
+   ========================================================= */
+@media (max-width: 960px) { /* 視窗寬度小於或等於 960px 時套用 */
+
+    .menu { /* 調整上方選單列 */
+
+        position: static; /* 手機版取消吸頂：8 顆按鈕會折成好幾排，吸頂會佔掉大半個螢幕 */
+
+    }
+
+    .workspace { /* 調整主要區域 */
+
+        padding: 0 16px; /* 左右加上 16px 邊界留白，視窗才不會貼死手機螢幕邊緣 */
+
+    }
+
+    .introduction { /* 調整上方介紹視窗 */
+
+        margin-left: 16px; /* 左側外距留 16px */
+        margin-right: 16px; /* 右側外距留 16px，與下方區域保持左右對齊 */
+
+    }
+
+    .race-grid { /* 調整賽跑網格 */
+
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* 手機上每個小視窗最小寬度降到 260px，才放得下 */
+
+    }
+
+}

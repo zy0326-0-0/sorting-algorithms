@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<!--
+    未來的自己要記得
+    class、id要當作第一個屬性
+    不然會被class、id的分組搞死
+-->
+
+<head>
+
+    <!-- meta 常見屬性有 charset、http-equiv、name、content、property 等，以及全域屬性 -->
+
+    <meta charset="UTF-8">
+    <!-- charset 是設定網站的字元編碼 -->
+    <meta name="description" content="同時播放氣泡、選擇、插入、快速、合併五種排序法的動畫，用同一組資料賽跑，搭配比較次數與時間複雜度，一眼看出 O(n²) 和 O(n log n) 的差別。">
+    <!-- description 是設定搜尋引擎搜尋結果標題下方的簡介 -->
+    <meta name="author" content="第一組">
+    <!-- author 是設定作者 -->
+    <meta name="application-name" content="複雜度比較 - 排序演算法程式 + 動畫展示">
+    <!-- application-name 是設定使用者將網頁「加入主畫面」時，系統會參考此名稱 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport 是告訴瀏覽器如何控制網頁的尺寸與縮放 -->
+    <!-- device-width 是網頁的寬度隨著當前裝置尺寸而縮放 -->
+    <!-- initial-scale=1.0 是設定瀏覽器第一次載入網頁時的初始縮放比例為 1.0 -->
+    <meta name="theme-color" content="#f472b6">
+    <!-- 手機網址列的顏色 -->
+
+    <title>複雜度比較 (Compare) - 排序演算法程式 + 動畫展示</title>
+    <!-- title 是設定搜尋引擎搜尋結果的標題及分頁名稱 -->
+
+    <!-- 當使用者把網址貼到聊天室(ex：line、fb、discord、x...)，平台會去讀 <head>，讀到下方這些標籤就能做出有標題、說明的預覽卡片 -->
+    <meta property="og:title" content="排序法複雜度比較 (Compare)">
+    <meta property="og:description" content="同時播放氣泡、選擇、插入、快速、合併五種排序法的動畫，用同一組資料賽跑，搭配比較次數與時間複雜度，一眼看出 O(n²) 和 O(n log n) 的差別。">
+    <meta property="og:type" content="website">
+
+    <!-- 先預約 -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <!-- 再載入 -->
+    <!-- 從雲端載入 粉圓體 (jf open 粉圓) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jf-openhuninn@1.1.0/font.min.css">
+
+    <!-- 複雜度比較 css 樣式表 -->
+    <link rel="stylesheet" href="../style/6_compare.css">
+
+</head>
+
+
+<body>
+
+    <!-- 上方選單 -->
+    <header class="menu">
+
+        <nav>
+
+            <a class="menu-button" href="0_index.html">
+                <span class="zh-title">首頁</span>
+                <span class="en-title">Home</span>
+            </a>
+
+            <a class="menu-button" href="1_bubble.html">
+                <span class="zh-title">氣泡排序法</span>
+                <span class="en-title">Bubble</span>
+            </a>
+
+            <a class="menu-button" href="2_selection.html">
+                <span class="zh-title">選擇排序法</span>
+                <span class="en-title">Selection</span>
+            </a>
+
+            <a class="menu-button" href="3_insertion.html">
+                <span class="zh-title">插入排序法</span>
+                <span class="en-title">Insertion</span>
+            </a>
+
+            <a class="menu-button" href="4_quick.html">
+                <span class="zh-title">快速排序法</span>
+                <span class="en-title">Quick</span>
+            </a>
+
+            <a class="menu-button" href="5_merge.html">
+                <span class="zh-title">合併排序法</span>
+                <span class="en-title">Merge</span>
+            </a>
+
+            <a class="menu-button is-current" href="6_compare.html" aria-current="page" tabindex="-1">
+                <!-- aria-current="page" 表 用來告訴螢幕閱讀器「這就是目前頁面」，但只是語意標記 -->
+                <!-- tabindex="-1" 表 該元素無法透過鍵盤的 Tab 鍵選取 -->
+                <span class="zh-title">複雜度比較</span>
+                <span class="en-title">Compare</span>
+            </a>
+
+            <a class="menu-button" href="7_information.html">
+                <span class="zh-title">其他資訊</span>
+                <span class="en-title">Info.</span>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- 中上方的介紹 -->
+    <section class="introduction">
+
+        <!-- 標題及原理介紹 -->
+        <h1 class="intr-title">排序法複雜度比較 Complexity Compare</h1>
+        <h2 class="intr-subtitle">比較方式：</h2>
+        <p class="intr-text">勾選想比較的排序法，它們會用「同一組資料」同時起跑：每一格動畫，每個排序法都各走一步，步數越少的越早跑完。你可以切換資料分佈（隨機、已排序、完全反向、幾乎排好），觀察同一個排序法在最佳、平均、最差情況下的差別，也能實際看到 O(n²) 和 O(n log n) 在資料變多時差距有多大。</p>
+
+        <!-- 複雜度速查 -->
+        <div class="intr-complexity">
+
+            <span>O(n²)：氣泡、選擇、插入</span>
+            <span>O(n log n)：快速（平均）、合併</span>
+            <span>最佳 O(n)：氣泡、插入（資料已排序時）</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- 中下方(主要區域)，由上到下：比較設定、賽跑動畫、比較結果 -->
+    <main class="workspace">
+
+
+        <!-- 【上方】比較設定 -->
+        <section class="compare-setting">
+
+            <!-- 選擇排序法 -->
+            <div class="setting-group">
+
+                <span class="setting-title">選擇排序法：</span>
+
+                <div class="setting-options" id="algo-options">
+
+                    <label class="option-chip"><input type="checkbox" name="algo" value="bubble" checked>氣泡排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="selection" checked>選擇排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="insertion" checked>插入排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="quick" checked>快速排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="merge" checked>合併排序法</label>
+
+                </div>
+
+            </div>
+
+            <!-- 選擇資料分佈 -->
+            <div class="setting-group">
+
+                <span class="setting-title">資料分佈：</span>
+
+                <div class="setting-options" id="data-options">
+
+                    <label class="option-chip"><input type="radio" name="data-type" value="random" checked>隨機</label>
+                    <label class="option-chip"><input type="radio" name="data-type" value="sorted">已排序</label>
+                    <label class="option-chip"><input type="radio" name="data-type" value="reversed">完全反向</label>
+                    <label class="option-chip"><input type="radio" name="data-type" value="nearly">幾乎排好</label>
+
+                </div>
+
+            </div>
+
+            <!-- 動畫操作區 -->
+            <div class="animation-control">
+
+                <!-- 滑桿區 -->
+                <div class="control-slider">
+
+                    <!-- 資料筆數調整區 -->
+                    <div class="slider-count">
+
+                        <label for="animation-count">資料筆數：<output id="count-value">30</output></label>
+                        <input id="animation-count" type="range" min="2" max="100" step="1" value="30">
+                    
+                    </div>
+
+                    <!--播放速度調整區 -->
+                    <div class="slider-speed">
+
+                        <label for="animation-speed">播放速度：<output id="speed-value">1.0</output></label>
+                        <input id="animation-speed" type="range" min="0.25" max="5" step="0.25" value="1">
+
+                    </div>
+
+                </div>
+
+                <!-- 按鈕區 -->
+                <div class="control-button">
+
+                    <button id="button-reset" type="button" aria-label="重新產生隨機資料" title="重新產生隨機資料">
+
+                        <svg class="icon-refresh" viewBox="0 0 120 112" aria-hidden="true">
+
+                            <!-- 愛心 -->
+                            <path class="heart-fill" d="M60 84 C41 70 28 58 28 43 C28 32 36 25 46 25 C52 25 57 28 60 34 C63 28 68 25 74 25 C84 25 92 32 92 43 C92 58 79 70 60 84 Z" />
+                            <path class="heart-shine" d="M36 41 C36 36 40 32 45 32" />
+                            <!-- 右半圈箭頭 -->
+                            <path class="loop-line" d="M56 15 C74 5 98 11 107 30 C112 41 111 54 104 65" />
+                            <path class="loop-line" d="M93 56 L104 67 L116 55" />
+                            <!-- 左半圈箭頭 -->
+                            <path class="loop-line" d="M64 98 C40 104 17 90 12 67 C10 57 12 46 17 37" />
+                            <path class="loop-line" d="M6 46 L18 35 L28 47" />
+
+                        </svg>
+
+                    </button>
+
+                    <button id="button-restart" type="button">重播</button>
+                    <button id="button-prev" type="button">上一步</button>
+                    <!-- 預設文字是開始，之後會由 JavaScript 把文字切換成 暫停 -->
+                    <button id="button-play" type="button">開始</button>
+                    <button id="button-next" type="button">下一步</button>
+                    <button id="button-end" type="button">跳到結束</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 【中間】賽跑動畫 -->
+        <section class="compare-board">
+
+            <!-- 賽跑狀態 -->
+            <p class="race-status" id="race-status" aria-live="polite">點擊「開始」，讓勾選的排序法用同一組資料同時起跑！</p>
+
+            <!-- 每個排序法的小視窗，由 JavaScript 依勾選結果產生 -->
+            <div class="race-grid" id="race-grid"></div>
+
+            <!-- 圖例 -->
+            <div class="chart-icon">
+
+                <span><span class="dot-sorted" aria-hidden="true"></span>排序完成</span>
+                <span><span class="dot-special" aria-hidden="true"></span>特殊標記（最小值／待插入值／基準值／已合併）</span>
+                <span><span class="dot-comparing" aria-hidden="true"></span>比較中</span>
+                <span><span class="dot-swapping" aria-hidden="true"></span>交換／移動／寫入</span>
+                <span><span class="dot-unsorted" aria-hidden="true"></span>等待排序</span>
+                <span><span class="dot-outside" aria-hidden="true"></span>非目前區間</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- 【下方】比較結果 -->
+        <section class="compare-result">
+
+            <div class="result-wrap">
+
+                <table class="result-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">名次</th>
+                            <th scope="col">排序法</th>
+                            <th scope="col">動畫步數</th>
+                            <th scope="col">比較次數</th>
+                            <th scope="col">交換／移動／寫入</th>
+                            <th scope="col">這組資料屬於</th>
+                            <th scope="col">平均</th>
+                            <th scope="col">最佳</th>
+                            <th scope="col">最差</th>
+                            <th scope="col">空間</th>
+                        </tr>
+                    </thead>
+
+                    <!-- 表格內容由 JavaScript 產生，跑完的排序法才會填上數字 -->
+                    <tbody id="result-body"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="result-note">說明：名次依照「動畫步數」排列，步數相同時名次相同。動畫步數除了比較和交換，也包含「選基準值、切成兩半、遞迴呼叫」這類說明步驟，所以實際比較快慢時，可以一起參考「比較次數」和「交換／移動／寫入」次數。</p>
+
+        </section>
+
+    </main>
+
+    <script src="../anime/6_compare.js"></script>
+
+</body>
+
+
+</html>

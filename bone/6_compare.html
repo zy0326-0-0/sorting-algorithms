@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<!--
+    未來的自己要記得
+    class、id要當作第一個屬性
+    不然會被class、id的分組搞死
+-->
+
+<head>
+
+    <!-- meta 常見屬性有 charset、http-equiv、name、content、property 等，以及全域屬性 -->
+
+    <meta charset="UTF-8">
+    <!-- charset 是設定網站的字元編碼 -->
+    <meta name="description" content="透過互動動畫與 Python、Java、C 程式碼同步對照，帶你輕鬆理解氣泡排序法（Bubble Sort）的相鄰比較、交換過程與 O(n²) 時間複雜度。">
+    <!-- description 是設定搜尋引擎搜尋結果標題下方的簡介 -->
+    <meta name="author" content="第一組">
+    <!-- author 是設定作者 -->
+    <meta name="application-name" content="氣泡排序法 - 排序演算法程式 + 動畫展示">
+    <!-- application-name 是設定使用者將網頁「加入主畫面」時，系統會參考此名稱 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport 是告訴瀏覽器如何控制網頁的尺寸與縮放 -->
+    <!-- device-width 是網頁的寬度隨著當前裝置尺寸而縮放 -->
+    <!-- initial-scale=1.0 是設定瀏覽器第一次載入網頁時的初始縮放比例為 1.0 -->
+    <meta name="theme-color" content="#f472b6">
+    <!-- 手機網址列的顏色 -->
+
+    <title>氣泡排序法 (Bubble Sort) - 排序演算法程式 + 動畫展示</title>
+    <!-- title 是設定搜尋引擎搜尋結果的標題及分頁名稱 -->
+
+    <!-- 當使用者把網址貼到聊天室(ex：line、fb、discord、x...)，平台會去讀 <head>，讀到下方這些標籤就能做出有標題、說明的預覽卡片 -->
+    <meta property="og:title" content="氣泡排序法 (Bubble Sort)">
+    <meta property="og:description" content="透過互動動畫與 Python、Java、C 程式碼同步對照，帶你輕鬆理解氣泡排序法（Bubble Sort）的相鄰比較、交換過程與 O(n²) 時間複雜度。">
+    <meta property="og:type" content="website">
+
+    <!-- 先預約 -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <!-- 再載入 -->
+    <!-- 從雲端載入 粉圓體 (jf open 粉圓) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jf-openhuninn@1.1.0/font.min.css">
+
+    <!-- 氣泡排序法 css 樣式表 -->
+    <link rel="stylesheet" href="../style/1_bubble.css">
+
+</head>
+
+
+<body>
+
+    <!-- 上方選單 -->
+    <header class="menu">
+
+        <nav>
+
+            <a class="menu-button" href="0_index.html">
+                <span class="zh-title">首頁</span>
+                <span class="en-title">Home</span>
+            </a>
+
+            <a class="menu-button" href="1_bubble.html">
+                <!-- aria-current="page" 表 用來告訴螢幕閱讀器「這就是目前頁面」，但只是語意標記 -->
+                <!-- tabindex="-1" 表 該元素無法透過鍵盤的 Tab 鍵選取 -->
+                <span class="zh-title">氣泡排序法</span>
+                <span class="en-title">Bubble</span>
+            </a>
+
+            <a class="menu-button" href="2_selection.html">
+                <span class="zh-title">選擇排序法</span>
+                <span class="en-title">Selection</span>
+            </a>
+
+            <a class="menu-button" href="3_insertion.html">
+                <span class="zh-title">插入排序法</span>
+                <span class="en-title">Insertion</span>
+            </a>
+
+            <a class="menu-button" href="4_quick.html">
+                <span class="zh-title">快速排序法</span>
+                <span class="en-title">Quick</span>
+            </a>
+
+            <a class="menu-button" href="5_merge.html">
+                <span class="zh-title">合併排序法</span>
+                <span class="en-title">Merge</span>
+            </a>
+
+            <a class="menu-button is-current" href="6_compare.html" aria-current="page" tabindex="-1">
+                <span class="zh-title">複雜度比較</span>
+                <span class="en-title">Compare</span>
+            </a>
+
+            <a class="menu-button" href="7_information.html">
+                <span class="zh-title">其他資訊</span>
+                <span class="en-title">Info.</span>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- 中上方的介紹 -->
+    <section class="introduction">
+
+        <!-- 標題及介紹 -->
+        <h1 class="intr-title">各種排序法的複雜度比較</h1>
+        <h2 class="intr-subtitle">比較方式：</h2>
+        <p class="intr-text">勾選想比較的排序法，它們會用「同一組資料」同時起跑。每一格動畫，每個排序法都各走一步，步數越少的越早跑完。你可以切換資料分佈（隨機、已排序、完全反向、幾乎排好），觀察同一個排序法在最佳、平均、最差情況下的差別，也能實際看到 O(n²) 和 O(n log n) 在資料變多時差距有多大。</p>
+
+    </section>
+
+
+    <!-- 中下方(主要區域)，由上到下：比較設定、賽跑動畫、比較結果 -->
+    <main class="workspace">
+
+
+        <!-- 【上方】比較設定 -->
+        <section class="compare-setting">
+
+            <!-- 選擇排序法 -->
+            <div class="setting-group">
+
+                <span class="setting-title">選擇排序法：</span>
+
+                <div class="setting-options" id="algo-options">
+
+                    <label class="option-chip"><input type="checkbox" name="algo" value="bubble" checked>氣泡排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="selection" checked>選擇排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="insertion" checked>插入排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="quick" checked>快速排序法</label>
+                    <label class="option-chip"><input type="checkbox" name="algo" value="merge" checked>合併排序法</label>
+
+                <!-- 按鈕區 -->
+                <div class="control-button">
+
+                    <button id="button-reset" type="button" aria-label="重新產生隨機資料" title="重新產生隨機資料">
+
+                        <svg class="icon-refresh" viewBox="0 0 120 112" aria-hidden="true">
+
+                            <!-- 愛心 -->
+                            <path class="heart-fill" d="M60 84 C41 70 28 58 28 43 C28 32 36 25 46 25 C52 25 57 28 60 34 C63 28 68 25 74 25 C84 25 92 32 92 43 C92 58 79 70 60 84 Z" />
+                            <path class="heart-shine" d="M36 41 C36 36 40 32 45 32" />
+                            <!-- 右半圈箭頭 -->
+                            <path class="loop-line" d="M56 15 C74 5 98 11 107 30 C112 41 111 54 104 65" />
+                            <path class="loop-line" d="M93 56 L104 67 L116 55" />
+                            <!-- 左半圈箭頭 -->
+                            <path class="loop-line" d="M64 98 C40 104 17 90 12 67 C10 57 12 46 17 37" />
+                            <path class="loop-line" d="M6 46 L18 35 L28 47" />
+
+                        </svg>
+
+                    </button>
+
+                    <button id="button-restart" type="button">重播</button>
+                    <button id="button-prev" type="button">上一步</button>
+                    <!-- 預設文字是開始，之後會由 JavaScript 把文字切換成 暫停 -->
+                    <button id="button-play" type="button">開始</button>
+                    <button id="button-next" type="button">下一步</button>
+
+                </div>
+
+            </div>
+
+            <!-- 動畫統計區 -->
+            <div class="animation-information">
+
+                <span>比較<strong id="compare-count">0</strong>次</span>
+                <span>交換<strong id="change-count">0</strong>次</span>
+
+            </div>
+
+            <!-- 長條圖 -->
+            <div class="animation-chart" id="bars" role="img" aria-label="氣泡排序長條圖動畫">
+            <!-- role="img" 是 向螢幕閱讀器說明「這個元素是一張圖片」 -->
+            <!-- aria-label 是 補充說明它的「名稱」 -->
+            <!-- 螢幕閱讀器會朗讀：「氣泡排序長條圖動畫，圖片」 -->
+
+
+            </div>
+
+            <!-- 圖例 -->
+            <div class="chart-icon">
+
+                <!-- p.s. 這裡有用 span ，span標籤包的是圖例的icon -->
+                <!-- 加上 aria-hidden="true" 避免被朗讀 -->
+                <span><span class="dot-sorted" aria-hidden="true"></span>排序完成</span>
+                <span><span class="dot-comparing" aria-hidden="true"></span>比較中</span>
+                <span><span class="dot-swapping" aria-hidden="true"></span>交換</span>
+                <span><span class="dot-unsorted" aria-hidden="true"></span>等待排序</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- 【右半邊】程式碼 -->
+        <section class="program">
+
+            <!-- 程式碼標題 + 選擇按鈕 -->
+            <div class="language-button">
+
+                <span class="code-title">程式碼選擇：</span>
+                
+                <button id="python-button" class="active" type="button">Python</button>
+                <button id="java-button" type="button">Java</button>
+                <button id="c-button" type="button">C</button>
+
+            </div>
+
+            <!-- 程式碼 -->
+            <div class="language-code">
+
+                <!-- 程式碼 預設顯示 python 的，避免網頁剛打開沒東西顯示 -->
+                <!-- 之後會由 JavaScript 把程式碼切換成其他的 -->
+                <pre><code id="code-display">def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - i - 1):
+            if arr[j] &gt; arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+        if not swapped:
+            break
+    return arr</code></pre>
+
+            </div>
+
+            <!-- 程式碼解釋區 -->
+            <div class="code-say">
+
+                <!-- 程式碼解釋區 預設顯示 點擊「開始」或「下一步」，觀察相鄰元素如何兩兩比較！ ，避免網頁剛打開沒東西顯示 -->
+                <!-- 之後會由 JavaScript 把文字切換成 解釋的內容 -->
+                <p id="code-say-text" aria-live="polite">點擊「開始」或「下一步」，觀察相鄰元素如何兩兩比較！</p>
+                <!-- aria-live="polite" 表 等螢幕閱讀器把手邊的句子唸完後，再播報更新內容 -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../anime/1_bubble.js"></script>
+
+</body>
+
+
+</html>
