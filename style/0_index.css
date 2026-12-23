@@ -1,0 +1,290 @@
+/* =========================================================
+   全域基礎設定
+   ========================================================= */
+* { /* 星號「*」代表萬用選擇器，會抓到網頁上每一個 HTML 標籤 */
+
+    box-sizing: border-box; /* 盒模型計算方式：設定 width/height 時，把 padding（內距）和 border（邊框）都算在裡面，防止盒子被撐大跑版 */
+    margin: 0; /* 外距歸零：清除瀏覽器預設加在 body、h1、p 等標籤外圍的空白距離 */
+    padding: 0; /* 內距歸零：清除瀏覽器預設加在標籤內部的留白 */
+
+}
+
+body { /* 針對整份網頁的最外層主體 <body> 設定基礎樣式 */
+
+    font-family: "jf-openhuninn", "Microsoft JhengHei", "PingFang TC", sans-serif; /* 字體候補清單（與 1~7 頁相同，由左往右找）：先用雲端粉圓體，失敗再退回微軟正黑體、蘋方黑體，最後用系統預設無襯線字體 */
+    color: #1F172A; /* 全域預設文字顏色（深靛黑，與 1~7 頁相同），沒特別改顏色的子元素都會自動繼承這個顏色 */
+    min-height: 100vh; /* 最小高度設為 100vh（100% 螢幕可視高度），內容少時背景也能撐滿整張螢幕 */
+    display: flex; /* 開啟彈性排版，用來把中間的視窗置中 */
+    align-items: center; /* 垂直置中：視窗放在螢幕上下的正中間 */
+    justify-content: center; /* 水平置中：視窗放在螢幕左右的正中間 */
+    padding: 24px; /* 四周留 24px 內距，視窗不會貼到螢幕邊緣 */
+    overflow-x: hidden; /* 只隱藏左右方向的捲軸，防止噴射小方塊與轉場放大時出現橫向捲軸；上下方向保留，螢幕太矮時還能往下捲，看到全部按鈕 */
+
+    /* 夢幻粉紫細網格桌面：格線濃度、暈光位置與大小都和 1~7 頁相同 */
+    background-color: #F6EEFF; /* 最底層背景底色（薰衣草淺紫），當上層背景圖透明時就會透出這個顏色 */
+    background-image: /* 多層背景用逗號分隔，越寫在前面的圖層越靠上層 */
+        linear-gradient(to right, rgba(168, 85, 247, 0.20) 0 1px, rgba(0, 0, 0, 0) 1px), /* 第1層（垂直網格線）：由左往右，0~1px 畫淡紫色（不透明度 20%），1px 之後全透明 */
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.20) 0 1px, rgba(0, 0, 0, 0) 1px), /* 第2層（水平網格線）：由上往下，0~1px 畫淡紫色，1px 之後全透明 */
+        radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.22), transparent 45%), /* 第3層（左上粉紅暈光）：圓心在離左 15%、離上 20% 處，桃粉色（不透明度 22%）擴散到半徑 45% 處變全透明 */
+        radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.25), transparent 55%); /* 第4層（右下紫羅蘭暈光）：圓心在離左 85%、離上 80% 處，亮紫色（不透明度 25%）擴散到半徑 55% 處變全透明 */
+    background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%; /* 依序對應上面 4 層的尺寸：前兩層網格磁磚 28px×28px（自動重複鋪滿整頁），後兩層暈光為整頁的 100% 寬×100% 高 */
+
+}
+
+
+/* =========================================================
+   1. 中央主啟動視窗 (<main> 變身為 Retro OS 視窗框)
+   ========================================================= */
+main { /* 包住標題與按鈕的 <main>，做成一個復古系統視窗 */
+
+    width: 100%; /* 寬度先撐滿可用空間 */
+    max-width: 960px; /* 最大寬度 960px，大螢幕上不會拉得太寬 */
+    background-color: #FFFFFF; /* 視窗內容區純白底色 */
+    border: 3px solid #181425; /* 3px 實心暗夜黑紫外框 */
+    border-radius: 12px; /* 視窗四個外角圓弧半徑 12px */
+    box-shadow: 8px 8px 0 #181425; /* 硬邊陰影：往右 8px、往下 8px、模糊 0（不模糊），做出復古立體感 */
+    position: relative; /* 相對定位：讓右上角的裝飾按鈕（::after）可以用 absolute 以視窗為基準定位 */
+    z-index: 10; /* 圖層順序 10：比噴射小方塊（5）高，方塊會從視窗後面飛過 */
+    padding-bottom: 42px; /* 視窗底部留 42px 內距，按鈕不會貼到視窗下緣 */
+    /* 注意：不可設 overflow: hidden，否則按鈕全螢幕放大轉場會被視窗框裁切！ */
+
+}
+
+/* 視窗頂部 .exe 標題列 */
+main::before { /* 偽元素 ::before：在 <main> 內容的最前面，用 CSS 生成一條標題列（HTML 裡不用寫） */
+
+    content: "♥ 排序選擇器"; /* 標題列顯示的文字 */
+    display: block; /* 偽元素預設是行內元素，改成 block（區塊元素）才會自動撐滿視窗 100% 寬度 */
+    background: linear-gradient(90deg, #F472B6, #C084FC); /* 由左到右的漸層：桃粉 → 薰衣草紫 */
+    color: #181425; /* 標題文字顏色：暗夜黑紫 */
+    font-family: 'Consolas', 'Courier New', monospace; /* 等寬字體，做出電腦終端機的感覺 */
+    font-size: 0.9rem; /* 字體大小約 14.4px */
+    font-weight: bold; /* 粗體字 */
+    letter-spacing: 0.5px; /* 字距加寬 0.5px */
+    padding: 9px 16px; /* 上下內距 9px、左右內距 16px */
+    border-bottom: 3px solid #181425; /* 下方畫一條 3px 黑線，和視窗內容分開 */
+    border-radius: 9px 9px 0 0; /* 只有上方兩個角是圓角（9px），貼合視窗的圓角外框 */
+
+}
+
+/* 視窗右上角 [_][□][×] 裝飾按鈕 */
+main::after { /* 偽元素 ::after：用 CSS 生成右上角的三個裝飾按鈕（只是裝飾，不能按） */
+
+    content: "—  □  ×"; /* 顯示的文字：最小化、最大化、關閉三個符號 */
+    position: absolute; /* 絕對定位：以 <main>（position: relative）為基準擺放 */
+    top: 6px; /* 距離視窗上緣 6px */
+    right: 14px; /* 距離視窗右緣 14px */
+    font-family: 'Consolas', monospace; /* 等寬字體，符號間距比較整齊 */
+    font-size: 0.88rem; /* 字體大小約 14px */
+    font-weight: bold; /* 粗體字 */
+    padding: 1px 10px; /* 上下內距 1px、左右內距 10px */
+    border-radius: 4px; /* 圓角 4px */
+    border: 2px solid #181425; /* 2px 實心黑框 */
+    background-color: #FFFFFF; /* 白色底 */
+    color: #181425; /* 符號顏色：暗夜黑紫 */
+    pointer-events: none; /* 滑鼠點擊會直接穿過它，不會有任何反應（因為只是裝飾） */
+
+}
+
+
+/* =========================================================
+   2. 主標題與打字機閃爍底線游標
+   ========================================================= */
+.prompt-text { /* 主標題 <h1>「今天想看什麼排序演算法呢」 */
+
+    text-align: center; /* 文字置中 */
+    font-size: 2rem; /* 字體大小約 32px */
+    color: #181425; /* 文字顏色：暗夜黑紫 */
+    margin: 38px 24px 32px; /* 外距（三個值代表：上 38px、左右 24px、下 32px） */
+    text-shadow: 3px 3px 0 #F5D0FE; /* 文字硬邊陰影：往右下偏移 3px 的淺粉紫色 */
+    letter-spacing: 1px; /* 字距加寬 1px */
+
+}
+
+.typing-cursor { /* 標題最後面那個閃爍的底線「_」 */
+
+    color: #DB2777; /* 深桃紅色 */
+    font-weight: bold; /* 粗體字 */
+    animation: blinkCursor 0.9s steps(2, start) infinite; /* 套用下方的 blinkCursor 動畫：每次 0.9 秒、分 2 格跳（不平滑過渡，像真的游標一閃一閃）、無限重複 */
+
+}
+
+@keyframes blinkCursor { /* 定義游標閃爍動畫的關鍵影格 */
+
+    0%, 49% { opacity: 1; } /* 前半段：完全不透明（看得到） */
+    50%, 100% { opacity: 0; } /* 後半段：完全透明（看不到） */
+
+}
+
+
+/* =========================================================
+   3. 演算法按鈕群組 (<nav class="button-group">)
+   ========================================================= */
+.button-group { /* 包住 7 顆演算法按鈕的 <nav> */
+
+    display: flex; /* 開啟彈性排版，讓按鈕橫向並排 */
+    flex-wrap: wrap; /* 一排放不下時自動換行 */
+    justify-content: center; /* 每一排的按鈕都水平置中 */
+    gap: 16px; /* 按鈕彼此間隔 16px */
+    padding: 0 36px; /* 上下 0、左右 36px，按鈕不會貼到視窗兩側 */
+
+}
+
+.algo-button { /* 每一顆演算法按鈕（<a class="algo-button">） */
+
+    text-decoration: none; /* 拿掉超連結預設的底線 */
+    background-color: #FAF5FF; /* 極淺紫底色 */
+    border: 2.5px solid #181425; /* 2.5px 實心黑框 */
+    box-shadow: 4px 4px 0 #181425; /* 往右下偏移 4px 的黑色硬邊陰影 */
+    border-radius: 8px; /* 圓角 8px */
+    padding: 14px 22px; /* 上下內距 14px、左右內距 22px */
+    min-width: 152px; /* 最小寬度 152px，讓每顆按鈕寬度差不多，排起來比較整齊 */
+    display: flex; /* 開啟彈性排版，用來排列裡面的中文、英文兩行字 */
+    flex-direction: column; /* 垂直排列：中文在上、英文在下 */
+    align-items: center; /* 兩行字都水平置中 */
+    justify-content: center; /* 兩行字整體垂直置中 */
+    position: relative; /* 相對定位：z-index 需要有定位才會生效 */
+    z-index: 20; /* 確保按鈕高於噴射小方塊 (z-index: 5) */
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease; /* 位移、陰影、底色變化時，都用 0.12 秒平滑過渡 */
+
+}
+
+.algo-button .zh-title { /* 按鈕裡的中文名稱（例如「氣泡排序法」） */
+
+    font-size: 1.15rem; /* 字體大小約 18.4px */
+    font-weight: bold; /* 粗體字 */
+    color: #181425; /* 文字顏色：暗夜黑紫 */
+
+}
+
+.algo-button .en-title { /* 按鈕裡的英文名稱（例如「Bubble」） */
+
+    font-family: 'Consolas', monospace; /* 等寬字體 */
+    font-size: 0.85rem; /* 字體大小約 13.6px */
+    font-weight: bold; /* 粗體字 */
+    color: #9333EA; /* 紫羅蘭色 */
+    margin-top: 4px; /* 和上面的中文名稱間隔 4px */
+    text-transform: capitalize; /* 每個英文單字的第一個字母自動變大寫 */
+
+}
+
+/* 滑鼠懸停：桃粉霓虹亮起 + 硬邊陰影微浮 */
+.algo-button:hover { /* 偽類 :hover：滑鼠移到按鈕上時 */
+
+    background-color: #F472B6; /* 底色變成桃粉色 */
+    transform: translate(-2px, -2px); /* 往左上浮起 2px */
+    box-shadow: 6px 6px 0 #181425; /* 陰影拉長成 6px，看起來像真的浮起來 */
+
+}
+
+.algo-button:hover .en-title { /* 滑鼠移到按鈕上時，裡面的英文名稱 */
+
+    color: #FFFFFF; /* 文字變成白色，在桃粉底色上比較清楚 */
+    text-shadow: 1px 1px 0 #181425; /* 加上 1px 黑色硬邊陰影，讓白字更立體 */
+
+}
+
+/* 滑鼠按下：物理凹陷感 */
+.algo-button:active { /* 偽類 :active：滑鼠按住按鈕的那一瞬間 */
+
+    transform: translate(2px, 2px); /* 往右下壓陷 2px */
+    box-shadow: 1px 1px 0 #181425; /* 陰影縮短成 1px，看起來像被按下去 */
+
+}
+
+
+/* =========================================================
+   4. 噴射小方塊特效 (.falling-square) — 復古像素黑框方塊
+   ========================================================= */
+.falling-square { /* JS 動態生成的每一顆噴射小方塊（<span class="falling-square">） */
+
+    position: fixed; /* 固定定位：以螢幕畫面為基準，不會跟著網頁捲動，也不會撐大網頁 */
+    z-index: 5; /* 穿過視窗與按鈕後方，不遮擋文字 */
+    border: 1.5px solid #181425; /* 1.5px 黑框，做出像素方塊的感覺 */
+    border-radius: 2px; /* 圓角 2px，讓邊角稍微柔和 */
+    pointer-events: none; /* 滑鼠點擊會直接穿過方塊，不會擋到後面的按鈕 */
+    opacity: 1; /* 一開始完全不透明 */
+    transition: opacity 2.5s linear; /* 對應 JS 的 2.5 秒漸變融化 */
+
+}
+
+.falling-square.fade-out { /* JS 幫方塊加上 fade-out 時（滑鼠離開按鈕 0.5 秒後） */
+
+    opacity: 0; /* 變成完全透明，搭配上面的 transition 慢慢消失 */
+
+}
+
+
+/* =========================================================
+   5. 點擊按鈕全螢幕放大轉場動畫 (.expanding)
+   ========================================================= */
+.algo-button.expanding { /* JS 在按鈕被點擊時加上 expanding，開始放大轉場 */
+
+    z-index: 9999 !important; /* 圖層拉到最上層，蓋住整個畫面（!important 表示優先權最高，不會被其他規則蓋掉） */
+    background-color: #181425 !important; /* 底色變成暗夜黑紫，放大後整個畫面變暗 */
+    border-color: #F472B6 !important; /* 外框變成桃粉色 */
+    color: transparent !important; /* 文字顏色透明 */
+    pointer-events: none; /* 轉場期間不能再點擊 */
+    animation: expandFullScreen 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards; /* 套用下方的放大動畫：0.55 秒、先快後慢的速度曲線、播完停在最後一格（forwards） */
+
+}
+
+.algo-button.expanding .zh-title,
+.algo-button.expanding .en-title { /* 群組選擇器：放大中的按鈕裡的中文、英文名稱 */
+
+    opacity: 0; /* 文字直接隱藏，放大時才不會看到被拉大的字 */
+
+}
+
+body:has(.algo-button.expanding) { /* :has() 選擇器：當 body 裡面「有」正在放大的按鈕時才套用 */
+
+    overflow: hidden; /* 轉場期間上下方向也隱藏捲軸：按鈕放大 28 倍會撐出一大片範圍，不藏起來的話右邊會突然閃出捲軸 */
+
+}
+
+@keyframes expandFullScreen { /* 定義按鈕放大轉場動畫的關鍵影格 */
+
+    0% { /* 動畫開始 */
+
+        transform: scale(1); /* 原本大小 */
+        border-radius: 8px; /* 原本的圓角 */
+
+    }
+
+    100% { /* 動畫結束 */
+
+        transform: scale(28); /* 放大 28 倍，蓋滿整個螢幕 */
+        border-radius: 0; /* 圓角變成 0，放大後是直角 */
+
+    }
+
+}
+
+
+/* =========================================================
+   6. 響應式設計：窄螢幕（手機）自動縮小標題與按鈕
+   ========================================================= */
+@media (max-width: 640px) { /* 媒體查詢：螢幕寬度 640px 以下時，套用裡面的規則 */
+
+    .prompt-text { /* 主標題 */
+
+        font-size: 1.45rem; /* 字體縮小到約 23px，手機上才不會擠成好幾行 */
+        margin: 28px 16px 24px; /* 外距縮小（上 28px、左右 16px、下 24px） */
+
+    }
+
+    .button-group { /* 按鈕群組 */
+
+        padding: 0 20px; /* 左右內距縮小成 20px */
+        gap: 12px; /* 按鈕間隔縮小成 12px */
+
+    }
+
+    .algo-button { /* 每一顆按鈕 */
+
+        min-width: 130px; /* 最小寬度縮小成 130px，小螢幕上按鈕不會太寬 */
+        padding: 12px 16px; /* 內距縮小（上下 12px、左右 16px） */
+
+    }
+
+}

@@ -1,0 +1,306 @@
+/* =========================================================
+   色彩變數（CSS 變數：在這裡改一次，全站同步更新）
+   ========================================================= */
+:root { /* :root 代表整份文件的根（等同 <html>），在這裡定義的變數全站都能用 var(--名稱) 取用 */
+
+    --ink: #181425; /* 暗夜黑紫：邊框、硬邊陰影、深色文字、深色底色 */
+    --pink: #F472B6; /* 桃粉：主要強調色（選單按鈕陰影） */
+    --violet: #9333EA; /* 紫羅蘭：選中狀態（當前頁面）、段落標題 */
+
+}
+
+
+/* =========================================================
+   全域基礎設定
+   ========================================================= */
+*,
+*::before,
+*::after { /* 星號「*」代表萬用選擇器，會抓到每一個 HTML 標籤；但它「不包含」偽元素，所以要另外寫 ::before 與 ::after 才會連 CSS 生成的偽元素一起套用 */
+
+    box-sizing: border-box; /* 盒模型計算方式：設定 width/height 時，把 padding（內距）和 border（邊框）都算在裡面，防止盒子被撐大跑版 */
+    margin: 0; /* 外距歸零：清除瀏覽器預設加在 body、h1、p、ul 等標籤外圍的空白距離 */
+    padding: 0; /* 內距歸零：清除瀏覽器預設加在標籤內部的留白 */
+
+}
+
+body { /* 針對整份網頁的最外層主體 <body> 設定基礎樣式 */
+
+    font-family: "jf-openhuninn", "Microsoft JhengHei", "PingFang TC", sans-serif; /* 字體候補清單（由左往右找）：先用雲端粉圓體，失敗再退回微軟正黑體、蘋方黑體，最後用系統預設無襯線字體（關鍵字不加引號） */
+    color: #1F172A; /* 全域預設文字顏色（深靛黑），沒特別改顏色的子元素都會自動繼承這個顏色 */
+    line-height: 1.6; /* 行高倍率：沒寫單位代表「目前字體大小的 1.6 倍」，讓多行文字上下呼吸不擁擠 */
+    padding-bottom: 48px; /* 網頁最底部留出 48px 內距，避免最下方的視窗緊貼螢幕底邊 */
+    background-color: #F6EEFF; /* 最底層背景底色（薰衣草淺紫），當上層背景圖透明時就會透出這個顏色 */
+    min-height: 100vh; /* 最小高度設為 100vh（100% 螢幕可視高度），確保內容少時背景也能撐滿整張螢幕、不會把暈光切成兩截 */
+
+    /* 製作背景網格線與雙色暈光（多層背景逗號分隔，越寫在前面的圖層越靠上層） */
+    background-image:
+        linear-gradient(to right, rgba(168, 85, 247, 0.20) 0 1px, rgba(0, 0, 0, 0) 1px), /* 第1層（垂直網格線）：由左往右，0~1px 畫淡紫色（透明度20%），1px 之後全透明 */
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.20) 0 1px, rgba(0, 0, 0, 0) 1px), /* 第2層（水平網格線）：由上往下，0~1px 畫淡紫色，1px 之後全透明（rgba 最後一個 0 代表全透明，等同 transparent） */
+        radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.22), transparent 45%), /* 第3層（左上粉紅暈光）：正圓形（circle），圓心在離左15%、離上20%處，中心桃粉色漸層擴散到半徑 45% 處變全透明 */
+        radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.25), transparent 55%) /* 第4層（右下紫羅蘭暈光）：正圓形，圓心在離左85%、離上80%處，中心亮紫色漸層擴散到半徑 55% 處變全透明 */
+    ;
+
+    background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%; /* 依序對應上面4層圖層的尺寸：前兩層網格磁磚為 28px×28px（自動重複鋪滿整頁），後兩層暈光為整頁的 100% 寬×100% 高 */
+
+}
+
+
+/* =========================================================
+   1. 上方系統工具列 (<header class="menu">)
+   ========================================================= */
+.menu { /* 抓取 class="menu" 的頂部導覽列外框 */
+
+    background-color: var(--ink); /* 工具列背景底色（暗夜黑紫） */
+    border-bottom: 3px solid var(--ink); /* 只畫下邊框：粗細 3px、實線（solid）、暗黑色 */
+    box-shadow: 0 4px 0 rgba(244, 114, 182, 0.55); /* 外陰影 box-shadow: X軸位移(0) Y軸位移(4px) 模糊半徑(0=硬邊不模糊) 顏色(半透明桃粉) */
+    padding: 12px 20px; /* 內距（兩個值代表：上下 12px、左右 20px） */
+    position: sticky; /* 黏性定位：平時跟著網頁正常排隊，捲動到螢幕頂端時會吸住不消失 */
+    top: 0; /* 黏性定位觸發點：距離視窗頂端 0px 時開始吸住（sticky 必須搭配 top/bottom 才會生效） */
+    z-index: 50; /* 圖層疊放順序（數字越大越靠前），設為 50 確保往下捲動時下方視窗不會蓋過頂部選單 */
+
+}
+
+.menu nav { /* 後代選擇器（中間有空格）：抓取包在 .menu 裡面的 <nav> 標籤 */
+
+    max-width: 1280px; /* 最大寬度限制：在超大螢幕上最寬只到 1280px，避免按鈕拉得太散 */
+    margin: 0 auto; /* 外距（兩個值代表：上下 0、左右 auto 自動平分剩餘空間），這是區塊水平置中的標準寫法 */
+    display: flex; /* 開啟彈性盒子排版（Flexbox），讓裡面的 <a> 按鈕預設變成橫向排成一排 */
+    flex-wrap: wrap; /* 允許換行：當螢幕變窄、一排塞不下所有按鈕時，自動折行到下一排 */
+    justify-content: center; /* 主軸（橫向）對齊方式：讓整排按鈕在水平方向置中對齊 */
+    gap: 10px; /* 網格/彈性間距：讓每個按鈕彼此之間留出 10px 的縫隙（不會在最外圍多出空白） */
+
+}
+
+.menu-button { /* 抓取每一顆導覽選單按鈕（<a> 標籤） */
+
+    text-decoration: none; /* 移除文字裝飾線：消除 <a> 超連結預設自帶的藍色/紫色下底線 */
+    background-color: #FFFFFF; /* 按鈕未選中時的純白底色 */
+    border: 2px solid var(--ink); /* 四周邊框：粗細 2px、實線（solid）、暗黑色 */
+    box-shadow: 3px 3px 0 var(--pink); /* 硬邊陰影：往右偏移 3px、往下偏移 3px、模糊度 0、桃粉色 */
+    border-radius: 6px; /* 圓角半徑：四個角落磨圓 6px */
+    padding: 6px 16px; /* 內距：上下 6px、左右 16px */
+    min-width: 112px; /* 最小寬度：字數少的按鈕（如「首頁」）也至少有 112px 寬，視覺才整齊 */
+    display: flex; /* 在按鈕內部也開啟彈性排版，方便控制裡面的中文與英文兩個 <span> */
+    flex-direction: column; /* 改變主軸方向為「直向（由上往下）」，讓中文在上面、英文在下面 */
+    align-items: center; /* 交叉軸（此時為左右水平方向）置中對齊，讓中英文都水平置中 */
+    justify-content: center; /* 主軸（此時為上下垂直方向）置中對齊 */
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease; /* 過渡動畫：當位移、陰影或底色改變時，花 0.12 秒平滑漸變（ease 為先快後慢） */
+
+}
+
+.menu-button .zh-title { /* 後代選擇器：抓取選單按鈕裡面的中文標題 */
+
+    font-size: 0.96rem; /* 字體大小：rem 是相對於網頁根元素（預設 16px）的倍率，0.96rem 約 15.36px */
+    font-weight: bold; /* 字體粗細設為粗體 */
+    color: var(--ink); /* 文字顏色為暗夜黑紫 */
+
+}
+
+.menu-button .en-title { /* 後代選擇器：抓取選單按鈕裡面的英文副標題 */
+
+    font-size: 0.75rem; /* 字體大小縮小為 0.75rem（約 12px），與中文做出層次對比 */
+    font-family: "Consolas", monospace; /* 改用等寬程式碼字體（每個英文字母寬度相同），營造復古系統感 */
+    color: #7E22CE; /* 文字顏色為亮紫羅蘭色 */
+    margin-top: 1px; /* 上方外距 1px，與上面的中文拉開一點點呼吸空間 */
+
+}
+
+.menu-button:hover { /* 偽類選擇器 :hover：當滑鼠游標「懸停」在按鈕上方時觸發 */
+
+    background-color: #FCE7F3; /* 背景底色變成淡櫻花粉 */
+    transform: translate(-1px, -1px); /* 2D 位移變形：X軸往左移 1px、Y軸往上移 1px，營造按鈕浮起來的錯覺 */
+    box-shadow: 4px 4px 0 #A855F7; /* 陰影拉大成 4px 並換成亮紫色，配合按鈕浮起 */
+
+}
+
+.menu-button:active { /* 偽類選擇器 :active：當滑鼠左鍵「按下去不放」的那一瞬間觸發 */
+
+    transform: translate(2px, 2px); /* X軸往右移 2px、Y軸往下移 2px，做出按鈕被真實壓下去的物理凹陷感 */
+    box-shadow: 1px 1px 0 var(--ink); /* 陰影縮短為 1px，表示按鈕已經貼近背景桌面 */
+
+}
+
+/* 屬性選擇器 [aria-current="page"]：抓取帶有 aria-current="page" 屬性的按鈕，也就是「目前所在頁面」，讓它維持已壓下狀態並禁止點擊（樣式直接綁在語意屬性上，新頁面只要加 aria-current 就會自動套用，不必再另外寫 class） */
+.menu-button[aria-current="page"] {
+
+    background-color: var(--violet); /* 當前頁面按鈕固定亮起鮮明紫羅蘭底色 */
+    border-color: var(--ink); /* 邊框維持暗黑色 */
+    box-shadow: 1px 1px 0 var(--ink); /* 固定顯示「已壓下去」的 1px 短陰影 */
+    transform: translate(2px, 2px); /* 固定停留在「已壓下去」的右下位移位置 */
+    pointer-events: none; /* 指標事件設為 none：徹底禁止滑鼠點擊與 hover 反應（也因此不需要再寫 cursor，游標設定在 none 狀態下不會生效） */
+
+}
+
+.menu-button[aria-current="page"] .zh-title { /* 當前頁面按鈕裡面的中文標題 */
+
+    color: #FFFFFF; /* 文字改為純白色，在深紫底色上更清晰 */
+
+}
+
+.menu-button[aria-current="page"] .en-title { /* 當前頁面按鈕裡面的英文副標題 */
+
+    color: #FDE047; /* 文字改為亮黃色點綴，增加復古系統撞色感 */
+
+}
+
+
+/* =========================================================
+   2. 頁面大標題 (<h1>)
+   ========================================================= */
+body > h1 { /* 子代選擇器「>」：只抓直接放在 <body> 底下的 <h1>，也就是「其他資訊 Information」這個頁面大標題 */
+
+    max-width: 1280px; /* 最大寬度 1280px，與上方工具列左右對齊 */
+    margin: 24px auto 0; /* 上 24px、左右 auto 水平置中、下 0 */
+    padding: 0 6px; /* 左右內距 6px，標題文字不會貼齊視窗邊緣 */
+    font-size: 1.65rem; /* 大標題約 26.4px，和其他分頁的主標題一樣大 */
+    color: var(--ink); /* 深黑紫文字 */
+    text-shadow: 2px 2px 0 #F5D0FE; /* 往右下 2px 的淡粉紫硬邊文字陰影，和其他分頁的主標題同風格 */
+
+}
+
+
+/* =========================================================
+   3. 主要內容 (<main class="workspace">)：跟著整個網頁（粉紫色網格背景）一起自動往上捲
+   ========================================================= */
+.workspace { /* 包住四個段落的 <main>；不是獨立的捲動視窗，捲動的是整個網頁，所以背景的粉紫色網格會跟著一起動 */
+
+    max-width: 860px; /* 最大寬度 860px，文字不會在大螢幕上拉得太開 */
+    margin: 40px auto 0; /* 上 40px（與大標題拉開距離）、左右 auto 水平置中、下 0 */
+    padding: 0 24px 40vh; /* 內距（三個值代表：上 0、左右 24px、下 40vh）；下方多留 40% 螢幕高度的空白，讓最後一段捲到底時能停在畫面中間附近，不會貼在最底下 */
+    text-align: center; /* 所有文字置中，像電影片尾名單 */
+    color: #2E2640; /* 預設文字顏色：深灰紫色，在粉紫色背景上清楚又不刺眼 */
+    cursor: grab; /* 滑鼠游標變成「張開的手」，提示這裡可以按住拖曳 */
+
+}
+
+.workspace.is-dragging { /* JS 在使用者「按住拖曳」時會加上 is-dragging 這個 class */
+
+    cursor: grabbing; /* 游標變成「握緊的手」 */
+    user-select: none; /* 拖曳時禁止反白選取文字 */
+
+}
+
+
+/* ---------------------------------------------------------
+   3-1. 內容排版（網站介紹、參考資料、作者、AI 聲明）
+   --------------------------------------------------------- */
+.workspace > section { /* 子代選擇器：抓 <main> 底下直接的四個 <section> */
+
+    margin-top: 160px; /* 每段上方留 160px 大空白，捲動時一段一段出現 */
+
+}
+
+.workspace > section:first-of-type { /* 第一個 <section>（網站介紹） */
+
+    margin-top: 0; /* 第一段緊接在大標題下面，不用再多留空白 */
+
+}
+
+.workspace h2 { /* 每一段的標題（關於這個網站、參考資料、作者及聯絡方式、使用AI的地方） */
+
+    font-size: 1.35rem; /* 約 21.6px */
+    color: var(--violet); /* 紫羅蘭色，和內文做出區別 */
+    letter-spacing: 6px; /* 字距拉開 6px，有片尾名單的氣氛 */
+    text-shadow: 2px 2px 0 #F5D0FE; /* 往右下 2px 的淡粉紫硬邊文字陰影，和大標題同風格 */
+    margin-bottom: 18px; /* 和下面的內容隔開 18px */
+
+}
+
+.workspace h3 { /* 段落裡的小標題（氣泡排序法、作者、HTML……） */
+
+    font-size: 1.02rem; /* 約 16.3px */
+    color: #DB2777; /* 深桃紅色 */
+    letter-spacing: 2px; /* 字距 2px */
+    margin: 28px 0 8px; /* 上 28px、左右 0、下 8px：和上一組拉開，和自己的內容靠近 */
+
+}
+
+.workspace p { /* 一般內文 */
+
+    font-size: 0.98rem; /* 約 15.7px */
+    margin: 8px 0; /* 上下各留 8px */
+
+}
+
+.workspace ul { /* 參考資料的清單 */
+
+    list-style: none; /* 拿掉清單前面的小圓點，置中排版比較好看 */
+
+}
+
+.workspace li { /* 清單裡的每一筆參考資料 */
+
+    margin: 10px 0; /* 上下各留 10px */
+    font-size: 0.96rem; /* 約 15.4px */
+
+}
+
+.workspace a { /* 內容裡所有的超連結 */
+
+    color: #7E22CE; /* 深紫色，在粉紫色背景上看得清楚 */
+    text-underline-offset: 3px; /* 底線往下移 3px，不會黏在文字上 */
+    -webkit-user-drag: none; /* 禁止瀏覽器把連結「拖出去」（否則按住連結拖曳捲動時，會變成拖拉連結） */
+    overflow-wrap: anywhere; /* 太長的字串（例如 email）允許在任何位置換行，不會撐破版面 */
+
+}
+
+.workspace a:hover { /* 滑鼠移到連結上時 */
+
+    color: #DB2777; /* 變成深桃紅色 */
+
+}
+
+.refer-source { /* 參考資料下面的來源小字（例如「AppWorks School，Medium」） */
+
+    display: block; /* 改成區塊元素，自動換到標題的下一行 */
+    font-size: 0.82rem; /* 小一點的字 */
+    color: #6B5B8A; /* 灰紫色，不搶標題的風采 */
+
+}
+
+.cred-author .cred-text { /* 作者名字 */
+
+    font-size: 1.15rem; /* 放大到約 18.4px */
+    font-weight: bold; /* 粗體 */
+    color: var(--ink); /* 深黑紫色，最醒目 */
+    letter-spacing: 2px; /* 字距 2px */
+
+}
+
+
+/* =========================================================
+   4. 響應式設計：窄螢幕（平板/手機）
+   ========================================================= */
+@media (max-width: 960px) { /* 視窗寬度小於或等於 960px 時套用 */
+
+    .menu { /* 調整上方選單列 */
+
+        position: static; /* 手機版取消吸頂：8 顆按鈕會折成好幾排，吸頂會佔掉大半個螢幕 */
+
+    }
+
+    body > h1 { /* 大標題 */
+
+        margin-left: 16px; /* 左側外距留 16px */
+        margin-right: 16px; /* 右側外距留 16px，才不會貼死螢幕邊緣 */
+
+    }
+
+    .workspace { /* 主要內容 */
+
+        padding-left: 16px; /* 左內距縮小成 16px，留更多空間給文字 */
+        padding-right: 16px; /* 右內距也縮小成 16px */
+
+    }
+
+}
+
+@media (max-width: 560px) { /* 視窗寬度小於或等於 560px（手機直拿）時套用 */
+
+    .workspace h2 { /* 段落標題 */
+
+        letter-spacing: 3px; /* 字距縮小成 3px，避免標題被擠成兩行 */
+
+    }
+
+}
